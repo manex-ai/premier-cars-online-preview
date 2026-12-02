@@ -51,6 +51,8 @@
 [hidden]{display:none!important}.nav{position:sticky;top:0}.hero{min-height:calc(100svh - 90px);place-items:center}.hero-inner{padding:65px 0}.hero h1{max-width:11ch}.hero::before{filter:brightness(.8) saturate(1.05);animation:move 25s ease-in-out alternate infinite}.hero::after{background:linear-gradient(90deg,#080f1cdd,#080f1c22 90%),linear-gradient(0deg,#080f1c99,transparent 60%)}.stock-tools{display:flex;align-items:end;gap:14px;flex-wrap:wrap;background:#f4f7fa;padding:18px;border-radius:14px;margin-bottom:10px}.stock-tools label{flex:1;min-width:180px}.stock-tools input,.stock-tools select{margin-top:5px;background:white}.stock-tools button[aria-pressed=true]{background:#122033;color:white}.view-label{display:block;font-size:13px;font-weight:700;margin-bottom:5px}#stock-count{font-size:13px;color:#5d6b7b;margin:15px 0}.card img{width:100%;height:235px;object-fit:contain;background:#edf2f5}.photo-unavailable{height:235px;display:grid;place-items:center;background:#edf2f5;color:#64748b;font-size:12px}.vehicle-details{font-size:13px;margin:15px 0;display:grid;gap:8px}.vehicle-details div{display:flex;justify-content:space-between;gap:6px;border-bottom:1px solid #dbe3ec;padding:6px 0}.vehicle-details dt{color:#64748b}.vehicle-details dd{margin:0;font-weight:700}.source-link{text-decoration:underline}.price strong{font-size:24px}.price-table-wrap{overflow:auto;border:1px solid #dbe3ec;border-radius:12px;background:#fff}.price-table{border-collapse:collapse;width:100%;min-width:610px;text-align:left}.price-table th,.price-table td{padding:16px 14px;border-bottom:1px solid #dbe3ec;font-size:14px}.price-table th{background:#122033;color:white}.price-table small{display:block;color:#64748b}.price-table .btn{font-size:12px;min-height:38px}.list-mode{grid-template-columns:1fr!important}.list-mode .card{display:grid;grid-template-columns:280px 1fr}.list-mode .card img,.list-mode .photo-unavailable{height:100%;min-height:210px}.trade-photo{background:#e5edf4;border-radius:20px}.footer-grid a{text-decoration:underline}.hero .stats{margin-top:25px}@keyframes move{from{transform:scale(1)}to{transform:scale(1.045)}}@media(max-width:760px){.nav{position:relative}.nav .links{font-size:12px}.hero{min-height:600px}.hero h1{font-size:clamp(47px,12vw,75px)}.hero-inner{padding:50px 0}.hero .stats{grid-template-columns:1fr 1fr;gap:8px}.stat{padding:12px;border-radius:12px}.stat b{font-size:17px}.stat span{font-size:11px}.stock-tools{padding:13px;gap:10px}.stock-tools label{min-width:100%}.list-mode .card{grid-template-columns:125px 1fr}.list-mode .card .body{padding:12px}.list-mode .card h3{font-size:19px}.list-mode .card img{height:100%;min-height:210px}.list-mode .card .btn{font-size:12px;padding:0 10px}.list-mode .card .price strong{font-size:19px}.list-mode .vehicle-details div{flex-direction:column}.card img{height:220px}}@media(prefers-reduced-motion:reduce){.hero::before{animation:none}html{scroll-behavior:auto}}
 
 .model-photo-note{padding:8px 14px;font-size:11px;color:#536477;background:#f1f5f9;border-bottom:1px solid #dbe3ec}.model-photo-note a{text-decoration:underline}.list-mode .card{grid-template-columns:280px 1fr;grid-template-rows:auto auto}.list-mode .card img{grid-column:1;grid-row:1}.list-mode .card .model-photo-note{grid-column:1;grid-row:2}.list-mode .card .body{grid-column:2;grid-row:1 / 3}@media(max-width:760px){.list-mode .card{grid-template-columns:125px 1fr}}
+
+#stock-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#stock-grid .card img{width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:#eef3f7}.card .body{padding:24px}.model-photo-note{font-size:12px}.hero .stats{grid-template-columns:repeat(4,minmax(0,1fr))}.list-mode .card img{height:100%;min-height:200px;object-fit:contain}.list-mode .card{grid-template-columns:280px 1fr}#collection .head{margin-bottom:24px}@media(max-width:760px){#stock-grid{grid-template-columns:1fr}.hero .stats{grid-template-columns:repeat(2,minmax(0,1fr))}.list-mode .card{grid-template-columns:125px 1fr}.list-mode .card .body{padding:12px}}
 </style>
 <meta content="noindex,nofollow,noarchive" name="robots"/></head>
 <body>
@@ -86,7 +88,6 @@
 </div>
 </div>
 </header>
-
 <section class="section" id="collection">
 <div class="wrap">
 <div class="head">
@@ -94,80 +95,40 @@
 <div class="micro">Featured vehicle list</div>
 <h2>Explore the vehicle range.</h2>
 </div>
-<p>Reference models for your enquiry, not confirmed stock. Ask the dealership for the actual car, condition, mileage, year and price.</p>
+<p>Genuine Honda Fit and Toyota Aqua model photographs. These are reference vehicles, not confirmed dealership inventory. Contact Premier Cars Online to enquire about actual availability, prices and condition.</p>
 </div>
-<div class="stock-tools"><label for="search">Find a model<input id="search" placeholder="Search Honda, Toyota, Mazda..."/></label><label for="body-filter">Body type<select id="body-filter"><option value="">All types</option><option>Hatchback</option><option>Saloon</option><option>SUV</option><option>MPV</option></select></label><div><span class="view-label">View</span><button aria-pressed="true" class="btn light" id="grid-view" type="button">Grid</button> <button aria-pressed="false" class="btn light" id="list-view" type="button">List</button></div></div><p aria-live="polite" id="stock-count">6 vehicle examples</p><div class="grid-3" id="stock-grid">
+<div class="stock-tools"><label for="search">Find a model<input id="search" placeholder="Search Honda, Toyota, Mazda..."/></label><label for="body-filter">Body type<select id="body-filter"><option value="">All types</option><option>Hatchback</option></select></label><div><span class="view-label">View</span><button aria-pressed="true" class="btn light" id="grid-view" type="button">Grid</button> <button aria-pressed="false" class="btn light" id="list-view" type="button">List</button></div></div><p aria-live="polite" id="stock-count">2 vehicle examples</p><div class="grid-3" id="stock-grid">
 <article class="card" data-kind="Hatchback" data-model="Honda Fit">
-<img alt="General vehicle category illustration, not exact model" loading="lazy" src="assets/category-fit.webp"/><p class="model-photo-note">Category illustration only · not the named model</p>
+<img alt="Honda Fit — actual model photograph, not Premier stock" height="716" loading="lazy" src="assets/model-fit.webp" width="960"/><p class="model-photo-note">Actual Honda Fit model photograph · not dealership stock · <a href="https://commons.wikimedia.org/wiki/File:Honda_FIT_13G_F_Package_%28GK3%29_front.JPG">Original photo</a></p>
 <div class="body">
-<span class="pill">MODEL REFERENCE</span>
+<span class="pill">GENUINE MODEL PHOTO</span>
 <h3>Honda Fit</h3>
 <p>Compact hatchback enquiry. Confirm the exact version and condition.</p>
-<div class="price"><div><strong>US$8,400</strong><small>Independent Zimbabwe GK3 listing, Oct 2026 · <a class="source-link" href="https://shop.zimcompass.com/classifieds/cars?id=527964&amp;page=32">Market source</a></small></div></div>
-<dl class="vehicle-details"><div><dt>Model</dt><dd>Honda Fit</dd></div><div><dt>Condition / mileage</dt><dd>Confirm with dealer</dd></div></dl>
+<div class="price"><div><strong>Request price</strong><small>Confirm availability and exact price with Premier Cars Online.</small></div></div>
+<dl class="vehicle-details"><div><dt>Model</dt><dd>Fit GK3</dd></div><div><dt>Fuel</dt><dd>Petrol (13G)</dd></div><div><dt>Condition / mileage</dt><dd>Confirm with dealer</dd></div></dl>
 <button class="btn dark pick" data-item="Honda Fit">Enquire about Honda Fit</button>
 </div>
 </article>
 <article class="card" data-kind="Hatchback" data-model="Toyota Aqua">
-<img alt="General vehicle category illustration, not exact model" loading="lazy" src="assets/category-aqua.webp"/><p class="model-photo-note">Category illustration only · not the named model</p>
+<img alt="Toyota Aqua — actual model photograph, not Premier stock" height="720" loading="lazy" src="assets/model-aqua.webp" width="960"/><p class="model-photo-note">Actual Toyota Aqua model photograph · not dealership stock · <a href="https://commons.wikimedia.org/wiki/File:Toyota_AQUA_S_%28NHP10%29_front.JPG">Original photo</a></p>
 <div class="body">
-<span class="pill">MODEL REFERENCE</span>
+<span class="pill">GENUINE MODEL PHOTO</span>
 <h3>Toyota Aqua</h3>
 <p>Hybrid hatchback enquiry. Confirm the exact version and condition.</p>
-<div class="price"><div><strong>US$7,600</strong><small>Independent 2012 Aqua listing, June 2026 · <a class="source-link" href="https://shop.zimcompass.com/seller/RWxpc2hhIENoaXJhd3V8ZXh0">Market source</a></small></div></div>
-<dl class="vehicle-details"><div><dt>Model</dt><dd>Toyota Aqua</dd></div><div><dt>Condition / mileage</dt><dd>Confirm with dealer</dd></div></dl>
+<div class="price"><div><strong>Request price</strong><small>Confirm availability and exact price with Premier Cars Online.</small></div></div>
+<dl class="vehicle-details"><div><dt>Model</dt><dd>Aqua NHP10</dd></div><div><dt>Fuel</dt><dd>Petrol hybrid (S)</dd></div><div><dt>Condition / mileage</dt><dd>Confirm with dealer</dd></div></dl>
 <button class="btn dark pick" data-item="Toyota Aqua">Enquire about Toyota Aqua</button>
 </div>
 </article>
-<article class="card" data-kind="Saloon" data-model="Toyota Premio">
-<img alt="General vehicle category illustration, not exact model" loading="lazy" src="assets/category-premio.webp"/><p class="model-photo-note">Category illustration only · not the named model</p>
-<div class="body">
-<span class="pill">MODEL REFERENCE</span>
-<h3>Toyota Premio</h3>
-<p>Comfortable saloon enquiry. Confirm the exact version and condition.</p>
-<div class="price"><div><strong>Ask for price</strong><small>Current dealership quote required</small></div></div>
-<dl class="vehicle-details"><div><dt>Model</dt><dd>Toyota Premio</dd></div><div><dt>Condition / mileage</dt><dd>Confirm with dealer</dd></div></dl>
-<button class="btn dark pick" data-item="Toyota Premio">Enquire about Toyota Premio</button>
-</div>
-</article>
-<article class="card" data-kind="SUV" data-model="Nissan X-Trail">
-<img alt="General vehicle category illustration, not exact model" loading="lazy" src="assets/category-xtrail.webp"/><p class="model-photo-note">Category illustration only · not the named model</p>
-<div class="body">
-<span class="pill">MODEL REFERENCE</span>
-<h3>Nissan X-Trail</h3>
-<p>Family SUV enquiry. Confirm the exact version and condition.</p>
-<div class="price"><div><strong>US$17,500</strong><small>Independent 2017 X-Trail listing · <a class="source-link" href="https://www.auto.co.zw/cars-vehicles/used/harare/used">Market source</a></small></div></div>
-<dl class="vehicle-details"><div><dt>Model</dt><dd>Nissan X-Trail</dd></div><div><dt>Condition / mileage</dt><dd>Confirm with dealer</dd></div></dl>
-<button class="btn dark pick" data-item="Nissan X-Trail">Enquire about Nissan X-Trail</button>
-</div>
-</article>
-<article class="card" data-kind="SUV" data-model="Mazda CX-5">
-<img alt="General vehicle category illustration, not exact model" loading="lazy" src="assets/category-cx5.webp"/><p class="model-photo-note">Category illustration only · not the named model</p>
-<div class="body">
-<span class="pill">MODEL REFERENCE</span>
-<h3>Mazda CX-5</h3>
-<p>Crossover enquiry. Confirm the exact version and condition.</p>
-<div class="price"><div><strong>Ask for price</strong><small>Current dealership quote required</small></div></div>
-<dl class="vehicle-details"><div><dt>Model</dt><dd>Mazda CX-5</dd></div><div><dt>Condition / mileage</dt><dd>Confirm with dealer</dd></div></dl>
-<button class="btn dark pick" data-item="Mazda CX-5">Enquire about Mazda CX-5</button>
-</div>
-</article>
-<article class="card" data-kind="MPV" data-model="Toyota Wish">
-<img alt="General vehicle category illustration, not exact model" loading="lazy" src="assets/category-wish.webp"/><p class="model-photo-note">Category illustration only · not the named model</p>
-<div class="body">
-<span class="pill">MODEL REFERENCE</span>
-<h3>Toyota Wish</h3>
-<p>Family MPV enquiry. Confirm the exact version and condition.</p>
-<div class="price"><div><strong>Ask for price</strong><small>Current dealership quote required</small></div></div>
-<dl class="vehicle-details"><div><dt>Model</dt><dd>Toyota Wish</dd></div><div><dt>Condition / mileage</dt><dd>Confirm with dealer</dd></div></dl>
-<button class="btn dark pick" data-item="Toyota Wish">Enquire about Toyota Wish</button>
-</div>
-</article>
+
+
+
+
 </div>
 </div>
 </section>
 <section class="section band" id="prices">
-<div class="wrap"><div class="head"><div><div class="micro">QUICK COMPARISON</div><h2>Compare model examples.</h2></div><p>Market references are third-party advertisements, not Premier Cars Online prices or confirmed inventory.</p></div><div class="price-table-wrap"><table class="price-table"><thead><tr><th>Model</th><th>Market reference / price</th><th>Availability</th><th>Enquire</th></tr></thead><tbody><tr><td>Honda Fit</td><td>US$8,400 <small>Other seller</small></td><td>Check with dealer</td><td><button class="btn light pick" data-item="Honda Fit" type="button">Ask dealer</button></td></tr><tr><td>Toyota Aqua</td><td>US$7,600 <small>Other seller</small></td><td>Check with dealer</td><td><button class="btn light pick" data-item="Toyota Aqua" type="button">Ask dealer</button></td></tr><tr><td>Toyota Premio</td><td>Ask for price</td><td>Check with dealer</td><td><button class="btn light pick" data-item="Toyota Premio" type="button">Ask dealer</button></td></tr><tr><td>Nissan X-Trail</td><td>US$17,500 <small>Other seller</small></td><td>Check with dealer</td><td><button class="btn light pick" data-item="Nissan X-Trail" type="button">Ask dealer</button></td></tr><tr><td>Mazda CX-5</td><td>Ask for price</td><td>Check with dealer</td><td><button class="btn light pick" data-item="Mazda CX-5" type="button">Ask dealer</button></td></tr><tr><td>Toyota Wish</td><td>Ask for price</td><td>Check with dealer</td><td><button class="btn light pick" data-item="Toyota Wish" type="button">Ask dealer</button></td></tr></tbody></table></div></div>
+<div class="wrap"><div class="head"><div><div class="micro">QUICK COMPARISON</div><h2>Compare model examples.</h2></div><p>Compare the two photographed reference models. Actual inventory and prices must be confirmed with the dealership.</p></div><div class="price-table-wrap"><table class="price-table"><thead><tr><th>Model</th><th>Market reference / price</th><th>Availability</th><th>Enquire</th></tr></thead><tbody><tr><td>Honda Fit</td><td>Request current quote</td><td>Check with dealer</td><td><button class="btn light pick" data-item="Honda Fit" type="button">Ask dealer</button></td></tr><tr><td>Toyota Aqua</td><td>Request current quote</td><td>Check with dealer</td><td><button class="btn light pick" data-item="Toyota Aqua" type="button">Ask dealer</button></td></tr></tbody></table></div></div>
 </section>
 <section class="section" id="services">
 <div class="wrap"><div class="feature"><div class="trade-photo"><img alt="Vehicle reference" loading="lazy" src="assets/trade.webp"/></div><div class="panel"><div class="micro">VEHICLE SWOPS</div><h3>Ready for a different car?</h3><p>Premier Cars Online advertises negotiable sales and accepts vehicle swops. Tell the dealership what you drive now and what you are looking for.</p><button class="btn dark pick" data-item="Swop / trade-in deal" type="button">Discuss a vehicle swop</button><p>Final valuation, payment difference and availability must be agreed directly with the dealer.</p></div></div></div>
@@ -190,7 +151,7 @@
 <div class="pair">
 <div class="field">
 <label for="product">Vehicle interest</label>
-<select id="product"><option>Honda Fit</option><option>Toyota Aqua</option><option>Toyota Premio</option><option>Nissan X-Trail</option><option>Mazda CX-5</option><option>Toyota Wish</option><option>Ex-Japan import request</option><option>Swop / trade-in deal</option><option>Other vehicle request</option></select>
+<select id="product"><option>Honda Fit</option><option>Toyota Aqua</option><option>Ex-Japan import request</option><option>Swop / trade-in deal</option><option>Other vehicle request</option></select>
 </div>
 <div class="field">
 <label for="budget">Budget direction</label>
@@ -223,7 +184,6 @@
 <textarea id="message" readonly=""></textarea>
 <div class="action-line">
 <button class="btn light" id="copy" type="button">Copy message</button>
-
 </div>
 <div id="status" style="margin-top:10px;color:var(--muted);font-size:13px"></div>
 </div>
@@ -240,7 +200,6 @@
 <div class="item"><b>Mobile number</b>0774 777 951</div>
 <div class="item"><b>Address</b>1 Seke Road, Graniteside, Harare</div>
 <div class="item"><b>Business angle</b>Vehicle sales, imports and swop deals</div>
-
 </div>
 <div class="cta-row">
 <a class="btn dark" href="https://wa.me/263774777951" rel="noopener" target="_blank">Open published WhatsApp contact</a>
@@ -255,7 +214,7 @@
 </div>
 </div>
 </section>
-<footer><div class="wrap footer-grid"><div><strong>Independent MANEX concept.</strong> Not an official dealership site. Model photos and third-party market prices are examples; no stock or price is confirmed. This demo prepares messages locally. No message is automatically sent.</div><div class="source">Business source: <a href="https://www.autoyas.com/ZW/Harare/1482953855333074/Premier-Cars-Online">Public profile</a>. Reference photography: <a href="https://www.pexels.com/photo/3802510/">Pexels hero</a> · <a href="https://www.pexels.com/license/">Pexels licence</a>.</div><p class="source">Fallback category photos (illustrative, not the named cars): <a href="https://www.pexels.com/photo/120049/">Pexels 120049</a> · <a href="https://www.pexels.com/photo/358070/">Pexels 358070</a> · <a href="https://www.pexels.com/photo/193021/">Pexels 193021</a> · <a href="https://www.pexels.com/photo/244206/">Pexels 244206</a> · <a href="https://www.pexels.com/photo/1592384/">Pexels 1592384</a> · <a href="https://www.pexels.com/photo/116675/">Pexels 116675</a></p></div></footer>
+<footer><div class="wrap footer-grid"><div><strong>Independent MANEX design preview.</strong> Not commissioned or endorsed by Premier Cars Online. Reference cars are not confirmed dealership inventory. No payments or automated messages.</div><p class="source">Business details: <a href="https://www.autoyas.com/ZW/Harare/1482953855333074/Premier-Cars-Online">public dealership profile</a>.</p><p class="source">General automotive photography: <a href="https://www.pexels.com/license/">Pexels licence</a>. General photographs do not represent the dealership premises or actual stock.</p><p class="source">Honda Fit photo: Tokumeigakarinoaoshima, <a href="https://commons.wikimedia.org/wiki/File:Honda_FIT_13G_F_Package_%28GK3%29_front.JPG">Wikimedia Commons original</a> · CC0 1.0 · converted to WebP.</p><p class="source">Toyota Aqua photo: Tokumeigakarinoaoshima, <a href="https://commons.wikimedia.org/wiki/File:Toyota_AQUA_S_%28NHP10%29_front.JPG">Wikimedia Commons original</a> · CC0 1.0 · converted to WebP.</p></div></footer>
 <script>
     const q = id => document.getElementById(id);
 
@@ -302,7 +261,6 @@
 function filterStock(){let term=q('search').value.toLowerCase().trim(),type=q('body-filter').value,n=0;document.querySelectorAll('#stock-grid .card').forEach(c=>{let show=c.dataset.model.toLowerCase().includes(term)&&(!type||c.dataset.kind===type);c.hidden=!show;if(show)n++});q('stock-count').textContent=n+' vehicle example'+(n===1?'':'s')}
 q('search').addEventListener('input',filterStock);q('body-filter').addEventListener('change',filterStock);function view(list){q('stock-grid').classList.toggle('list-mode',list);q('grid-view').setAttribute('aria-pressed',String(!list));q('list-view').setAttribute('aria-pressed',String(list))}q('grid-view').addEventListener('click',()=>view(false));q('list-view').addEventListener('click',()=>view(true));filterStock();
 
-document.querySelectorAll('img[data-model-photo]').forEach(img=>{const fallback=()=>{if(img.dataset.failed)return;img.dataset.failed='1';let note=img.nextElementSibling;note.textContent='Category illustration only — exact model image temporarily unavailable.';img.alt='Category illustration, not exact model';if(img.dataset.fallback)img.src=img.dataset.fallback;else img.hidden=true};img.addEventListener('error',fallback);if(img.complete&&!img.naturalWidth)fallback()});
 </script>
 </body>
 </html>
