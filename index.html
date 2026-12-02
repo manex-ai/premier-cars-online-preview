@@ -49,6 +49,8 @@
     @media (max-width:760px){.nav{flex-direction:column;align-items:flex-start;padding:12px 14px}.links{gap:12px}.cta-row{width:100%}.cta-row .btn{flex:1}.stats,.grid-4,.grid-3,.quote,.contact,.feature,.pair,.grid-2{grid-template-columns:1fr}.hero-inner{padding:60px 0}.section{padding:58px 0}.head{flex-direction:column;align-items:start}.feature img{min-height:280px}.map-card iframe{height:260px}}
   
 [hidden]{display:none!important}.nav{position:sticky;top:0}.hero{min-height:calc(100svh - 90px);place-items:center}.hero-inner{padding:65px 0}.hero h1{max-width:11ch}.hero::before{filter:brightness(.8) saturate(1.05);animation:move 25s ease-in-out alternate infinite}.hero::after{background:linear-gradient(90deg,#080f1cdd,#080f1c22 90%),linear-gradient(0deg,#080f1c99,transparent 60%)}.stock-tools{display:flex;align-items:end;gap:14px;flex-wrap:wrap;background:#f4f7fa;padding:18px;border-radius:14px;margin-bottom:10px}.stock-tools label{flex:1;min-width:180px}.stock-tools input,.stock-tools select{margin-top:5px;background:white}.stock-tools button[aria-pressed=true]{background:#122033;color:white}.view-label{display:block;font-size:13px;font-weight:700;margin-bottom:5px}#stock-count{font-size:13px;color:#5d6b7b;margin:15px 0}.card img{width:100%;height:235px;object-fit:contain;background:#edf2f5}.photo-unavailable{height:235px;display:grid;place-items:center;background:#edf2f5;color:#64748b;font-size:12px}.vehicle-details{font-size:13px;margin:15px 0;display:grid;gap:8px}.vehicle-details div{display:flex;justify-content:space-between;gap:6px;border-bottom:1px solid #dbe3ec;padding:6px 0}.vehicle-details dt{color:#64748b}.vehicle-details dd{margin:0;font-weight:700}.source-link{text-decoration:underline}.price strong{font-size:24px}.price-table-wrap{overflow:auto;border:1px solid #dbe3ec;border-radius:12px;background:#fff}.price-table{border-collapse:collapse;width:100%;min-width:610px;text-align:left}.price-table th,.price-table td{padding:16px 14px;border-bottom:1px solid #dbe3ec;font-size:14px}.price-table th{background:#122033;color:white}.price-table small{display:block;color:#64748b}.price-table .btn{font-size:12px;min-height:38px}.list-mode{grid-template-columns:1fr!important}.list-mode .card{display:grid;grid-template-columns:280px 1fr}.list-mode .card img,.list-mode .photo-unavailable{height:100%;min-height:210px}.trade-photo{background:#e5edf4;border-radius:20px}.footer-grid a{text-decoration:underline}.hero .stats{margin-top:25px}@keyframes move{from{transform:scale(1)}to{transform:scale(1.045)}}@media(max-width:760px){.nav{position:relative}.nav .links{font-size:12px}.hero{min-height:600px}.hero h1{font-size:clamp(47px,12vw,75px)}.hero-inner{padding:50px 0}.hero .stats{grid-template-columns:1fr 1fr;gap:8px}.stat{padding:12px;border-radius:12px}.stat b{font-size:17px}.stat span{font-size:11px}.stock-tools{padding:13px;gap:10px}.stock-tools label{min-width:100%}.list-mode .card{grid-template-columns:125px 1fr}.list-mode .card .body{padding:12px}.list-mode .card h3{font-size:19px}.list-mode .card img{height:100%;min-height:210px}.list-mode .card .btn{font-size:12px;padding:0 10px}.list-mode .card .price strong{font-size:19px}.list-mode .vehicle-details div{flex-direction:column}.card img{height:220px}}@media(prefers-reduced-motion:reduce){.hero::before{animation:none}html{scroll-behavior:auto}}
+
+.model-photo-note{padding:8px 14px;font-size:11px;color:#536477;background:#f1f5f9;border-bottom:1px solid #dbe3ec}.model-photo-note a{text-decoration:underline}.list-mode .card{grid-template-columns:280px 1fr;grid-template-rows:auto auto}.list-mode .card img{grid-column:1;grid-row:1}.list-mode .card .model-photo-note{grid-column:1;grid-row:2}.list-mode .card .body{grid-column:2;grid-row:1 / 3}@media(max-width:760px){.list-mode .card{grid-template-columns:125px 1fr}}
 </style>
 <meta content="noindex,nofollow,noarchive" name="robots"/></head>
 <body>
@@ -96,7 +98,7 @@
 </div>
 <div class="stock-tools"><label for="search">Find a model<input id="search" placeholder="Search Honda, Toyota, Mazda..."/></label><label for="body-filter">Body type<select id="body-filter"><option value="">All types</option><option>Hatchback</option><option>Saloon</option><option>SUV</option><option>MPV</option></select></label><div><span class="view-label">View</span><button aria-pressed="true" class="btn light" id="grid-view" type="button">Grid</button> <button aria-pressed="false" class="btn light" id="list-view" type="button">List</button></div></div><p aria-live="polite" id="stock-count">6 vehicle examples</p><div class="grid-3" id="stock-grid">
 <article class="card" data-kind="Hatchback" data-model="Honda Fit">
-<div class="photo-unavailable">Model reference photo unavailable</div>
+<img alt="General vehicle category illustration, not exact model" loading="lazy" src="assets/category-fit.webp"/><p class="model-photo-note">Category illustration only · not the named model</p>
 <div class="body">
 <span class="pill">MODEL REFERENCE</span>
 <h3>Honda Fit</h3>
@@ -107,7 +109,7 @@
 </div>
 </article>
 <article class="card" data-kind="Hatchback" data-model="Toyota Aqua">
-<div class="photo-unavailable">Model reference photo unavailable</div>
+<img alt="General vehicle category illustration, not exact model" loading="lazy" src="assets/category-aqua.webp"/><p class="model-photo-note">Category illustration only · not the named model</p>
 <div class="body">
 <span class="pill">MODEL REFERENCE</span>
 <h3>Toyota Aqua</h3>
@@ -118,7 +120,7 @@
 </div>
 </article>
 <article class="card" data-kind="Saloon" data-model="Toyota Premio">
-<div class="photo-unavailable">Model reference photo unavailable</div>
+<img alt="General vehicle category illustration, not exact model" loading="lazy" src="assets/category-premio.webp"/><p class="model-photo-note">Category illustration only · not the named model</p>
 <div class="body">
 <span class="pill">MODEL REFERENCE</span>
 <h3>Toyota Premio</h3>
@@ -129,7 +131,7 @@
 </div>
 </article>
 <article class="card" data-kind="SUV" data-model="Nissan X-Trail">
-<div class="photo-unavailable">Model reference photo unavailable</div>
+<img alt="General vehicle category illustration, not exact model" loading="lazy" src="assets/category-xtrail.webp"/><p class="model-photo-note">Category illustration only · not the named model</p>
 <div class="body">
 <span class="pill">MODEL REFERENCE</span>
 <h3>Nissan X-Trail</h3>
@@ -140,7 +142,7 @@
 </div>
 </article>
 <article class="card" data-kind="SUV" data-model="Mazda CX-5">
-<div class="photo-unavailable">Model reference photo unavailable</div>
+<img alt="General vehicle category illustration, not exact model" loading="lazy" src="assets/category-cx5.webp"/><p class="model-photo-note">Category illustration only · not the named model</p>
 <div class="body">
 <span class="pill">MODEL REFERENCE</span>
 <h3>Mazda CX-5</h3>
@@ -151,7 +153,7 @@
 </div>
 </article>
 <article class="card" data-kind="MPV" data-model="Toyota Wish">
-<div class="photo-unavailable">Model reference photo unavailable</div>
+<img alt="General vehicle category illustration, not exact model" loading="lazy" src="assets/category-wish.webp"/><p class="model-photo-note">Category illustration only · not the named model</p>
 <div class="body">
 <span class="pill">MODEL REFERENCE</span>
 <h3>Toyota Wish</h3>
@@ -253,7 +255,7 @@
 </div>
 </div>
 </section>
-<footer><div class="wrap footer-grid"><div><strong>Independent MANEX concept.</strong> Not an official dealership site. Model photos and third-party market prices are examples; no stock or price is confirmed. This demo prepares messages locally. No message is automatically sent.</div><div class="source">Business source: <a href="https://www.autoyas.com/ZW/Harare/1482953855333074/Premier-Cars-Online">Public profile</a>. Reference photography: <a href="https://www.pexels.com/photo/3802510/">Pexels hero</a> · <a href="https://www.pexels.com/license/">Pexels licence</a>.</div></div></footer>
+<footer><div class="wrap footer-grid"><div><strong>Independent MANEX concept.</strong> Not an official dealership site. Model photos and third-party market prices are examples; no stock or price is confirmed. This demo prepares messages locally. No message is automatically sent.</div><div class="source">Business source: <a href="https://www.autoyas.com/ZW/Harare/1482953855333074/Premier-Cars-Online">Public profile</a>. Reference photography: <a href="https://www.pexels.com/photo/3802510/">Pexels hero</a> · <a href="https://www.pexels.com/license/">Pexels licence</a>.</div><p class="source">Fallback category photos (illustrative, not the named cars): <a href="https://www.pexels.com/photo/120049/">Pexels 120049</a> · <a href="https://www.pexels.com/photo/358070/">Pexels 358070</a> · <a href="https://www.pexels.com/photo/193021/">Pexels 193021</a> · <a href="https://www.pexels.com/photo/244206/">Pexels 244206</a> · <a href="https://www.pexels.com/photo/1592384/">Pexels 1592384</a> · <a href="https://www.pexels.com/photo/116675/">Pexels 116675</a></p></div></footer>
 <script>
     const q = id => document.getElementById(id);
 
@@ -299,6 +301,8 @@
   
 function filterStock(){let term=q('search').value.toLowerCase().trim(),type=q('body-filter').value,n=0;document.querySelectorAll('#stock-grid .card').forEach(c=>{let show=c.dataset.model.toLowerCase().includes(term)&&(!type||c.dataset.kind===type);c.hidden=!show;if(show)n++});q('stock-count').textContent=n+' vehicle example'+(n===1?'':'s')}
 q('search').addEventListener('input',filterStock);q('body-filter').addEventListener('change',filterStock);function view(list){q('stock-grid').classList.toggle('list-mode',list);q('grid-view').setAttribute('aria-pressed',String(!list));q('list-view').setAttribute('aria-pressed',String(list))}q('grid-view').addEventListener('click',()=>view(false));q('list-view').addEventListener('click',()=>view(true));filterStock();
+
+document.querySelectorAll('img[data-model-photo]').forEach(img=>{const fallback=()=>{if(img.dataset.failed)return;img.dataset.failed='1';let note=img.nextElementSibling;note.textContent='Category illustration only — exact model image temporarily unavailable.';img.alt='Category illustration, not exact model';if(img.dataset.fallback)img.src=img.dataset.fallback;else img.hidden=true};img.addEventListener('error',fallback);if(img.complete&&!img.naturalWidth)fallback()});
 </script>
 </body>
 </html>
