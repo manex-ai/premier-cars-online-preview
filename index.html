@@ -1,266 +1,32 @@
-<!DOCTYPE html>
-
-<html lang="en">
-<head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>Premier Cars Online | Vehicle Showroom Demo</title>
-<meta content="Independent MANEX website concept for Premier Cars Online." name="description"/>
-<style>
-    :root{
-      --bg:#0f1722; --bg2:#16212f; --card:#ffffff; --soft:#f5f7fb; --line:#dbe3ec;
-      --text:#122033; --muted:#5d6b7b; --accent:#cc5a2e; --accent2:#113a63; --ok:#0b7668;
-    }
-    *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;font:16px/1.6 Arial,sans-serif;background:#fff;color:var(--text)}
-    a{text-decoration:none;color:inherit} img{display:block;max-width:100%} button,input,textarea,select{font:inherit}
-    .notice{background:#fff2c6;color:#6b5400;text-align:center;padding:10px 16px;font-size:12px;font-weight:700;letter-spacing:.04em}
-    .nav{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 20px;background:rgba(15,23,34,.94);backdrop-filter:blur(8px);color:#fff;border-bottom:1px solid rgba(255,255,255,.08)}
-    .logo{font-size:24px;font-weight:900;letter-spacing:-.04em}.logo small{display:block;font-size:10px;color:#cbd5e1;letter-spacing:.16em;font-weight:700}
-    .links{display:flex;gap:18px;flex-wrap:wrap;color:#d8e1eb;font-size:14px}.cta-row{display:flex;gap:10px;flex-wrap:wrap}
-    .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border-radius:999px;border:1px solid transparent;font-weight:800;cursor:pointer}
-    .btn.primary{background:var(--accent);color:#fff}.btn.secondary{background:transparent;color:#fff;border-color:rgba(255,255,255,.25)}
-    .btn.dark{background:#122033;color:#fff}.btn.light{background:#fff;color:#122033;border-color:var(--line)}
-    .hero{position:relative;min-height:88svh;display:grid;place-items:end start;overflow:hidden;background:#111a24}
-    .hero::before{content:"";position:absolute;inset:0;background:url('assets/hero.webp') center/cover no-repeat;filter:brightness(.52) saturate(1.02)}
-    .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,14,20,.82),rgba(8,14,20,.55) 45%,rgba(8,14,20,.2) 100%)}
-    .wrap{width:min(1180px,92vw);margin:0 auto}.hero-inner{position:relative;z-index:1;padding:78px 0 76px;color:#fff;width:min(1180px,92vw)}
-    .eyebrow{display:inline-flex;gap:10px;align-items:center;padding:9px 14px;border:1px solid rgba(255,255,255,.18);border-radius:999px;background:rgba(255,255,255,.08);font-size:11px;letter-spacing:.16em;font-weight:800;text-transform:uppercase}
-    .dot{width:8px;height:8px;border-radius:50%;background:#f2be68}.hero h1{margin:18px 0 14px;font-size:clamp(42px,8vw,90px);line-height:.94;letter-spacing:-.06em;max-width:9.2ch}
-    .hero p{max-width:58ch;color:#e6edf5;font-size:clamp(16px,2vw,20px);margin:0 0 24px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:24px}
-    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.stat{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.12);padding:18px;border-radius:20px;backdrop-filter:blur(6px)}.stat b{display:block;font-size:24px;margin-bottom:6px}.stat span{font-size:13px;color:#d9e3ee}
-    .section{padding:72px 0}.band{background:var(--soft)} .head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:28px}.head h2{margin:8px 0;font-size:clamp(30px,4vw,52px);line-height:.98;letter-spacing:-.05em}.head p{max-width:60ch;color:var(--muted);margin:0}.micro{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:800}
-    .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
-    .mini,.card,.panel,form,.contact-card,.map-card,.price-box{background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:0 10px 28px rgba(15,23,42,.05)}
-    .mini{padding:22px}.mini h3{margin:10px 0 8px;font-size:23px;letter-spacing:-.04em}.mini p{margin:0;color:var(--muted)}
-    .pill{display:inline-flex;align-items:center;padding:7px 10px;border-radius:999px;background:#edf2f7;color:#415569;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
-    .card{overflow:hidden}.card img{aspect-ratio:4/3;object-fit:cover}.body{padding:18px}.body h3{margin:12px 0 8px;font-size:23px;line-height:1.06;letter-spacing:-.04em}.body p{margin:0 0 12px;color:var(--muted)}
-    .price{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:8px 0 14px}.price strong{font-size:28px;line-height:1;letter-spacing:-.05em}.price small{display:block;font-size:12px;color:var(--muted)}
-    .specs{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0 16px}.spec{padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:#fafbfd}.spec b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#64748b;margin-bottom:3px}.spec span{font-size:14px;font-weight:700;color:#1e293b}
-    .list{display:grid;gap:10px;padding:0;margin:0;list-style:none}.list li{display:flex;gap:10px;color:var(--muted)}.list li::before{content:"✓";font-weight:900;color:var(--ok)}
-    .feature{display:grid;grid-template-columns:1.04fr .96fr;gap:22px}.feature img{width:100%;height:100%;min-height:420px;object-fit:cover;border-radius:26px}.panel{padding:28px}
-    .panel h3{font-size:40px;line-height:1;letter-spacing:-.05em;margin:12px 0}.panel p{color:var(--muted)}
-    .price-list{display:grid;gap:12px}.price-box{padding:18px}.price-box h4{margin:0 0 8px;font-size:20px;letter-spacing:-.03em}.price-box p{margin:0;color:var(--muted)}
-    .quote{display:grid;grid-template-columns:1fr 1fr;gap:24px}.lead{background:linear-gradient(180deg,#13233a,#17314f);color:#fff;padding:30px;border-radius:28px}.lead h3{font-size:36px;line-height:1;letter-spacing:-.05em;margin:10px 0 12px}.lead p,.lead li{color:#deebf7}
-    form{padding:26px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:grid;gap:8px;margin-bottom:14px} label{font-size:13px;font-weight:800;color:#334155} input,select,textarea{width:100%;padding:14px 15px;border:1px solid #ced8e3;border-radius:16px;background:#fff;color:#122033} textarea{min-height:140px;resize:vertical}
-    .result{margin-top:14px;border:1px solid var(--line);border-radius:18px;padding:16px;background:#f7f9fc}.result textarea{min-height:180px;background:#fff}.action-line{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
-    .contact{display:grid;grid-template-columns:1fr 1fr;gap:18px}.contact-card,.map-card{padding:26px}.contact-card h3,.map-card h3{font-size:30px;line-height:1;letter-spacing:-.04em;margin:8px 0 12px}.info{display:grid;gap:14px;margin:18px 0}.item{padding:16px;border:1px solid var(--line);border-radius:18px;background:#f8fafc}.item b{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#475569;margin-bottom:5px}.map-card iframe{width:100%;height:320px;border:0;border-radius:18px}
-    footer{padding:30px 0 40px;background:#0f1722;color:#d5dee8}.footer-grid{display:grid;gap:10px}.source{font-size:13px;color:#cbd5e1}
-    @media (max-width:980px){.stats,.grid-4,.grid-3,.quote,.contact,.feature,.grid-2{grid-template-columns:1fr 1fr}}
-    @media (max-width:760px){.nav{flex-direction:column;align-items:flex-start;padding:12px 14px}.links{gap:12px}.cta-row{width:100%}.cta-row .btn{flex:1}.stats,.grid-4,.grid-3,.quote,.contact,.feature,.pair,.grid-2{grid-template-columns:1fr}.hero-inner{padding:60px 0}.section{padding:58px 0}.head{flex-direction:column;align-items:start}.feature img{min-height:280px}.map-card iframe{height:260px}}
-  
-[hidden]{display:none!important}.nav{position:sticky;top:0}.hero{min-height:calc(100svh - 90px);place-items:center}.hero-inner{padding:65px 0}.hero h1{max-width:11ch}.hero::before{filter:brightness(.8) saturate(1.05);animation:move 25s ease-in-out alternate infinite}.hero::after{background:linear-gradient(90deg,#080f1cdd,#080f1c22 90%),linear-gradient(0deg,#080f1c99,transparent 60%)}.stock-tools{display:flex;align-items:end;gap:14px;flex-wrap:wrap;background:#f4f7fa;padding:18px;border-radius:14px;margin-bottom:10px}.stock-tools label{flex:1;min-width:180px}.stock-tools input,.stock-tools select{margin-top:5px;background:white}.stock-tools button[aria-pressed=true]{background:#122033;color:white}.view-label{display:block;font-size:13px;font-weight:700;margin-bottom:5px}#stock-count{font-size:13px;color:#5d6b7b;margin:15px 0}.card img{width:100%;height:235px;object-fit:contain;background:#edf2f5}.photo-unavailable{height:235px;display:grid;place-items:center;background:#edf2f5;color:#64748b;font-size:12px}.vehicle-details{font-size:13px;margin:15px 0;display:grid;gap:8px}.vehicle-details div{display:flex;justify-content:space-between;gap:6px;border-bottom:1px solid #dbe3ec;padding:6px 0}.vehicle-details dt{color:#64748b}.vehicle-details dd{margin:0;font-weight:700}.source-link{text-decoration:underline}.price strong{font-size:24px}.price-table-wrap{overflow:auto;border:1px solid #dbe3ec;border-radius:12px;background:#fff}.price-table{border-collapse:collapse;width:100%;min-width:610px;text-align:left}.price-table th,.price-table td{padding:16px 14px;border-bottom:1px solid #dbe3ec;font-size:14px}.price-table th{background:#122033;color:white}.price-table small{display:block;color:#64748b}.price-table .btn{font-size:12px;min-height:38px}.list-mode{grid-template-columns:1fr!important}.list-mode .card{display:grid;grid-template-columns:280px 1fr}.list-mode .card img,.list-mode .photo-unavailable{height:100%;min-height:210px}.trade-photo{background:#e5edf4;border-radius:20px}.footer-grid a{text-decoration:underline}.hero .stats{margin-top:25px}@keyframes move{from{transform:scale(1)}to{transform:scale(1.045)}}@media(max-width:760px){.nav{position:relative}.nav .links{font-size:12px}.hero{min-height:600px}.hero h1{font-size:clamp(47px,12vw,75px)}.hero-inner{padding:50px 0}.hero .stats{grid-template-columns:1fr 1fr;gap:8px}.stat{padding:12px;border-radius:12px}.stat b{font-size:17px}.stat span{font-size:11px}.stock-tools{padding:13px;gap:10px}.stock-tools label{min-width:100%}.list-mode .card{grid-template-columns:125px 1fr}.list-mode .card .body{padding:12px}.list-mode .card h3{font-size:19px}.list-mode .card img{height:100%;min-height:210px}.list-mode .card .btn{font-size:12px;padding:0 10px}.list-mode .card .price strong{font-size:19px}.list-mode .vehicle-details div{flex-direction:column}.card img{height:220px}}@media(prefers-reduced-motion:reduce){.hero::before{animation:none}html{scroll-behavior:auto}}
-
-.model-photo-note{padding:8px 14px;font-size:11px;color:#536477;background:#f1f5f9;border-bottom:1px solid #dbe3ec}.model-photo-note a{text-decoration:underline}.list-mode .card{grid-template-columns:280px 1fr;grid-template-rows:auto auto}.list-mode .card img{grid-column:1;grid-row:1}.list-mode .card .model-photo-note{grid-column:1;grid-row:2}.list-mode .card .body{grid-column:2;grid-row:1 / 3}@media(max-width:760px){.list-mode .card{grid-template-columns:125px 1fr}}
-
-#stock-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#stock-grid .card img{width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:#eef3f7}.card .body{padding:24px}.model-photo-note{font-size:12px}.hero .stats{grid-template-columns:repeat(4,minmax(0,1fr))}.list-mode .card img{height:100%;min-height:200px;object-fit:contain}.list-mode .card{grid-template-columns:280px 1fr}#collection .head{margin-bottom:24px}@media(max-width:760px){#stock-grid{grid-template-columns:1fr}.hero .stats{grid-template-columns:repeat(2,minmax(0,1fr))}.list-mode .card{grid-template-columns:125px 1fr}.list-mode .card .body{padding:12px}}
-</style>
-<meta content="noindex,nofollow,noarchive" name="robots"/></head>
-<body>
-<div class="notice">INDEPENDENT MANEX WEBSITE CONCEPT · NOT AN OFFICIAL PREMIER CARS ONLINE WEBSITE</div>
-<nav class="nav">
-<a class="logo" href="#home">Premier Cars<small>ONLINE · GRANITESIDE</small></a>
-<div class="links">
-<a href="#collection">Cars</a>
-<a href="#prices">Compare cars</a>
-<a href="#services">Vehicle swops</a>
-<a href="#enquiry">Enquiry</a>
-<a href="#contact">Contact</a>
-</div>
-<div class="cta-row">
-<a class="btn secondary" href="#contact">Contact</a>
-<a class="btn primary" href="#enquiry">Request a car ↗</a>
-</div>
-</nav>
-<header class="hero" id="home">
-<div class="hero-inner">
-<div class="eyebrow"><span class="dot"></span> 1 Seke Road · Graniteside · Harare</div>
-<h1>Your next drive starts here.</h1>
-<p>Explore local and ex-Japanese vehicle possibilities. Discuss your preferred model, budget or a vehicle swop with Premier Cars Online in Graniteside.</p>
-<div class="hero-actions">
-<a class="btn primary" href="#collection">Explore vehicle examples</a>
-<a class="btn secondary" href="#prices">See price list</a>
-</div>
-<div class="stats">
-<div class="stat"><b>Local + imports</b><span>Explore a wide range of vehicles.</span></div>
-<div class="stat"><b>Negotiable</b><span>Discuss the right deal.</span></div>
-<div class="stat"><b>Swops</b><span>Enquire about vehicle exchanges.</span></div>
-<div class="stat"><b>Graniteside</b><span>Visit the dealership in Harare.</span></div>
-</div>
-</div>
-</header>
-<section class="section" id="collection">
-<div class="wrap">
-<div class="head">
-<div>
-<div class="micro">Featured vehicle list</div>
-<h2>Explore the vehicle range.</h2>
-</div>
-<p>Genuine Honda Fit and Toyota Aqua model photographs. These are reference vehicles, not confirmed dealership inventory. Contact Premier Cars Online to enquire about actual availability, prices and condition.</p>
-</div>
-<div class="stock-tools"><label for="search">Find a model<input id="search" placeholder="Search Honda, Toyota, Mazda..."/></label><label for="body-filter">Body type<select id="body-filter"><option value="">All types</option><option>Hatchback</option></select></label><div><span class="view-label">View</span><button aria-pressed="true" class="btn light" id="grid-view" type="button">Grid</button> <button aria-pressed="false" class="btn light" id="list-view" type="button">List</button></div></div><p aria-live="polite" id="stock-count">2 vehicle examples</p><div class="grid-3" id="stock-grid">
-<article class="card" data-kind="Hatchback" data-model="Honda Fit">
-<img alt="Honda Fit — actual model photograph, not Premier stock" height="716" loading="lazy" src="assets/model-fit.webp" width="960"/><p class="model-photo-note">Actual Honda Fit model photograph · not dealership stock · <a href="https://commons.wikimedia.org/wiki/File:Honda_FIT_13G_F_Package_%28GK3%29_front.JPG">Original photo</a></p>
-<div class="body">
-<span class="pill">GENUINE MODEL PHOTO</span>
-<h3>Honda Fit</h3>
-<p>Compact hatchback enquiry. Confirm the exact version and condition.</p>
-<div class="price"><div><strong>Request price</strong><small>Confirm availability and exact price with Premier Cars Online.</small></div></div>
-<dl class="vehicle-details"><div><dt>Model</dt><dd>Fit GK3</dd></div><div><dt>Fuel</dt><dd>Petrol (13G)</dd></div><div><dt>Condition / mileage</dt><dd>Confirm with dealer</dd></div></dl>
-<button class="btn dark pick" data-item="Honda Fit">Enquire about Honda Fit</button>
-</div>
-</article>
-<article class="card" data-kind="Hatchback" data-model="Toyota Aqua">
-<img alt="Toyota Aqua — actual model photograph, not Premier stock" height="720" loading="lazy" src="assets/model-aqua.webp" width="960"/><p class="model-photo-note">Actual Toyota Aqua model photograph · not dealership stock · <a href="https://commons.wikimedia.org/wiki/File:Toyota_AQUA_S_%28NHP10%29_front.JPG">Original photo</a></p>
-<div class="body">
-<span class="pill">GENUINE MODEL PHOTO</span>
-<h3>Toyota Aqua</h3>
-<p>Hybrid hatchback enquiry. Confirm the exact version and condition.</p>
-<div class="price"><div><strong>Request price</strong><small>Confirm availability and exact price with Premier Cars Online.</small></div></div>
-<dl class="vehicle-details"><div><dt>Model</dt><dd>Aqua NHP10</dd></div><div><dt>Fuel</dt><dd>Petrol hybrid (S)</dd></div><div><dt>Condition / mileage</dt><dd>Confirm with dealer</dd></div></dl>
-<button class="btn dark pick" data-item="Toyota Aqua">Enquire about Toyota Aqua</button>
-</div>
-</article>
-
-
-
-
-</div>
-</div>
-</section>
-<section class="section band" id="prices">
-<div class="wrap"><div class="head"><div><div class="micro">QUICK COMPARISON</div><h2>Compare model examples.</h2></div><p>Compare the two photographed reference models. Actual inventory and prices must be confirmed with the dealership.</p></div><div class="price-table-wrap"><table class="price-table"><thead><tr><th>Model</th><th>Market reference / price</th><th>Availability</th><th>Enquire</th></tr></thead><tbody><tr><td>Honda Fit</td><td>Request current quote</td><td>Check with dealer</td><td><button class="btn light pick" data-item="Honda Fit" type="button">Ask dealer</button></td></tr><tr><td>Toyota Aqua</td><td>Request current quote</td><td>Check with dealer</td><td><button class="btn light pick" data-item="Toyota Aqua" type="button">Ask dealer</button></td></tr></tbody></table></div></div>
-</section>
-<section class="section" id="services">
-<div class="wrap"><div class="feature"><div class="trade-photo"><img alt="Vehicle reference" loading="lazy" src="assets/trade.webp"/></div><div class="panel"><div class="micro">VEHICLE SWOPS</div><h3>Ready for a different car?</h3><p>Premier Cars Online advertises negotiable sales and accepts vehicle swops. Tell the dealership what you drive now and what you are looking for.</p><button class="btn dark pick" data-item="Swop / trade-in deal" type="button">Discuss a vehicle swop</button><p>Final valuation, payment difference and availability must be agreed directly with the dealer.</p></div></div></div>
-</section>
-<section class="section band" id="enquiry">
-<div class="wrap quote">
-<div class="lead">
-<div class="micro" style="color:#f7cb78">Customer enquiry</div>
-<h3>Request the right vehicle faster.</h3>
-<p>Choose a model, share your budget and tell us whether you have a vehicle to swop. Prepare a message to review and send using WhatsApp.</p>
-<ul>
-<li>Pick a car or category</li>
-<li>Add budget and details</li>
-<li>Mention local / import / swop interest</li>
-<li>Send the message straight to the business</li>
-</ul>
-</div>
-<form id="quote">
-<h3 style="margin:0 0 18px;font-size:30px;letter-spacing:-.04em">Generate enquiry</h3>
-<div class="pair">
-<div class="field">
-<label for="product">Vehicle interest</label>
-<select id="product"><option>Honda Fit</option><option>Toyota Aqua</option><option>Ex-Japan import request</option><option>Swop / trade-in deal</option><option>Other vehicle request</option></select>
-</div>
-<div class="field">
-<label for="budget">Budget direction</label>
-<select id="budget">
-<option>Under $10,000</option>
-<option>$10,000 – $15,000</option>
-<option>$15,000 – $20,000</option>
-<option>$20,000+</option>
-<option>Negotiable / discuss first</option>
-</select>
-</div>
-</div>
-<div class="pair">
-<div class="field">
-<label for="name">Your name</label>
-<input id="name" placeholder="Enter your name"/>
-</div>
-<div class="field">
-<label for="phone">Your phone number</label>
-<input id="phone" placeholder="Enter your phone number"/>
-</div>
-</div>
-<div class="field">
-<label for="needs">Details</label>
-<textarea id="needs" placeholder="Example: I need a clean SUV, automatic, preferably ex-Japan. I am also open to a swop deal."></textarea>
-</div>
-<button class="btn dark" type="submit">Generate WhatsApp message ↗</button>
-<div class="result" hidden="" id="result">
-<label for="message">Prepared message</label>
-<textarea id="message" readonly=""></textarea>
-<div class="action-line">
-<button class="btn light" id="copy" type="button">Copy message</button>
-</div>
-<div id="status" style="margin-top:10px;color:var(--muted);font-size:13px"></div>
-</div>
-</form>
-</div>
-</section>
-<section class="section" id="contact">
-<div class="wrap contact">
-<div class="contact-card">
-<div class="micro">Public business details</div>
-<h3>Premier Cars Online</h3>
-<p style="color:var(--muted)">Car dealership in Graniteside, Harare. Public listings describe them as sellers of local and ex-Japanese vehicles, with swop deals accepted and negotiable prices.</p>
-<div class="info">
-<div class="item"><b>Mobile number</b>0774 777 951</div>
-<div class="item"><b>Address</b>1 Seke Road, Graniteside, Harare</div>
-<div class="item"><b>Business angle</b>Vehicle sales, imports and swop deals</div>
-</div>
-<div class="cta-row">
-<a class="btn dark" href="https://wa.me/263774777951" rel="noopener" target="_blank">Open published WhatsApp contact</a>
-<a class="btn light" href="tel:+263774777951">Call business</a>
-</div>
-</div>
-<div class="map-card">
-<div class="micro">Map location</div>
-<h3>Visit the dealership</h3>
-<p style="color:var(--muted)">Find the published dealership address in Graniteside. Confirm opening times before visiting.</p>
-<iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=1%20Seke%20Road%2C%20Graniteside%2C%20Harare&amp;z=15&amp;output=embed"></iframe>
-</div>
-</div>
-</section>
-<footer><div class="wrap footer-grid"><div><strong>Independent MANEX design preview.</strong> Not commissioned or endorsed by Premier Cars Online. Reference cars are not confirmed dealership inventory. No payments or automated messages.</div><p class="source">Business details: <a href="https://www.autoyas.com/ZW/Harare/1482953855333074/Premier-Cars-Online">public dealership profile</a>.</p><p class="source">General automotive photography: <a href="https://www.pexels.com/license/">Pexels licence</a>. General photographs do not represent the dealership premises or actual stock.</p><p class="source">Honda Fit photo: Tokumeigakarinoaoshima, <a href="https://commons.wikimedia.org/wiki/File:Honda_FIT_13G_F_Package_%28GK3%29_front.JPG">Wikimedia Commons original</a> · CC0 1.0 · converted to WebP.</p><p class="source">Toyota Aqua photo: Tokumeigakarinoaoshima, <a href="https://commons.wikimedia.org/wiki/File:Toyota_AQUA_S_%28NHP10%29_front.JPG">Wikimedia Commons original</a> · CC0 1.0 · converted to WebP.</p></div></footer>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="description" content="Independent design preview for Premier Cars Online, Graniteside, Harare."><title>Premier Cars Online — Your next move</title><link rel="icon" type="image/svg+xml" href="assets/premier-mark.svg"><style>
+:root{--ink:#14191f;--muted:#53606b;--red:#f45132;--orange:#a62c19;--paper:#f5f6f7;--line:#dfe3e6;--white:#fff;--dark:#10151a}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;font:16px/1.55 Arial,Helvetica,sans-serif;background:#fff;color:var(--ink)}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}button,a{cursor:pointer}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #c14a31;outline-offset:4px}button{color:inherit}h1,h2,h3,p,figure{margin:0}h1,h2,h3{line-height:.99;letter-spacing:-.055em}img{display:block;width:100%;object-fit:cover}[hidden]{display:none!important}.wrap{width:min(100% - 100px,1440px);margin:auto}.notice{background:#10151a;color:#f1f3f4;text-align:center;padding:8px 12px;font-size:10px;letter-spacing:.12em}.brand{display:inline-flex;align-items:center;gap:9px;line-height:1;flex-shrink:0}.brand img{width:54px;height:39px;object-fit:contain}.brand b{font-size:23px;font-weight:900;font-style:italic;letter-spacing:-.075em}.brand small{display:block;margin-top:5px;font-size:9px;letter-spacing:.35em;font-weight:800}.nav{position:absolute;top:30px;left:0;right:0;z-index:4;color:white;border-bottom:1px solid #ffffff35}.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:25px;padding:23px 0}.links{display:flex;gap:26px;align-items:center;font-size:13px;font-weight:700}.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:13px 21px;border:1px solid transparent;background:var(--ink);color:white;font-size:13px;font-weight:800;text-align:center;transition:background .2s,transform .2s}.btn:hover{transform:translateY(-2px)}.btn.red{background:var(--red);color:#111}.btn.white{background:white;color:var(--ink)}.btn.outline{border-color:currentColor;background:transparent;color:inherit}.hero{position:relative;min-height:680px;height:calc(100svh - 30px);max-height:1100px;overflow:hidden;display:flex;align-items:center;background:#242a31;color:#fff}.hero-media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:pan 24s ease-in-out alternate infinite}.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#10151aee 0%,#10151a99 45%,#10151a11 100%),linear-gradient(0deg,#10151a99,transparent 40%)}.hero-content{position:relative;z-index:1;padding:115px 0 90px}.eyebrow{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.17em}.hero .eyebrow{display:flex;align-items:center;gap:12px;color:#fff}.dash{display:inline-block;width:28px;height:3px;background:var(--red)}.hero h1{font-size:clamp(78px,12vw,174px);font-weight:900;line-height:.84;letter-spacing:-.087em;margin:27px 0;max-width:10ch;animation:entry .9s ease both}.hero h1 span{display:block;color:var(--red);font-style:italic}.hero p{max-width:46ch;font-size:18px;color:#e6e9ed;animation:entry 1.15s ease both}.hero-actions{display:flex;gap:10px;margin-top:28px;flex-wrap:wrap;animation:entry 1.4s ease both}.hero-foot{position:absolute;bottom:0;left:0;right:0;z-index:2;border-top:1px solid #ffffff38}.hero-foot .wrap{display:flex;justify-content:space-between;padding:16px 0;gap:12px;font-size:10px;color:#e3e6e9;letter-spacing:.13em}.strip{background:var(--red);color:#14191f}.strip .wrap{display:grid;grid-template-columns:repeat(3,1fr);padding:18px 0;text-transform:uppercase;font-size:12px;font-weight:900;letter-spacing:.13em}.strip span+span{border-left:1px solid #14191f55;padding-left:24px}.section{padding:76px 0}.head{display:flex;align-items:end;justify-content:space-between;gap:30px;margin-bottom:30px}.head h2,.big{font-size:clamp(48px,7vw,104px);font-weight:900;letter-spacing:-.08em;margin:12px 0}.head p{color:var(--muted);max-width:44ch}.overline{color:var(--orange)}.tools{display:flex;align-items:end;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0;margin-bottom:20px}.tools label{display:grid;gap:6px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;flex:1;min-width:160px}.tools input,.tools select{border:1px solid #c9d0d7;background:white;padding:12px;min-height:45px;width:100%;color:var(--ink)}.view-controls{display:flex;gap:6px}.view-controls button[aria-pressed=true]{background:var(--ink);color:white}.view-controls button{min-height:45px;padding:10px 16px;background:#fff;border:1px solid #c9d0d7;font-size:12px;font-weight:800}.count{font-size:12px;color:var(--muted);margin-bottom:14px}.catalogue{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.vehicle{border:1px solid var(--line);background:white}.vehicle-photo{position:relative;background:#e7eaec;overflow:hidden}.vehicle-photo img{aspect-ratio:4/3;object-fit:contain;transition:transform .5s}.vehicle-photo:hover img{transform:scale(1.025)}.photo-label{position:absolute;bottom:0;left:0;right:0;background:#10151ae0;color:white;padding:8px 12px;font-size:10px;letter-spacing:.05em}.vehicle-content{padding:25px}.vehicle-top{display:flex;justify-content:space-between;align-items:start;gap:14px}.vehicle h3{font-size:clamp(30px,4vw,48px)}.vehicle .type{font-size:11px;text-transform:uppercase;letter-spacing:.13em;color:var(--orange);font-weight:800;margin-bottom:7px}.vehicle p{color:var(--muted);font-size:14px;margin:14px 0}.price{font-size:16px;font-weight:900;white-space:nowrap}.specs{margin:20px 0;display:grid;grid-template-columns:1fr 1fr;gap:10px}.specs div{padding:10px 0;border-top:1px solid var(--line)}dt{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}dd{font-size:14px;font-weight:700;margin:3px 0 0}.vehicle-actions{display:flex;flex-wrap:wrap;gap:8px}.vehicle-actions .btn{flex:1}.list-mode{grid-template-columns:1fr}.list-mode .vehicle{display:grid;grid-template-columns:minmax(240px,40%) 1fr}.list-mode .vehicle-photo img{height:100%;aspect-ratio:auto}.list-mode .vehicle-content{padding:25px}.compare{margin-top:35px}.compare h3{font-size:28px;margin-bottom:15px}.table-wrap{overflow-x:auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;text-align:left;min-width:550px}th,td{padding:14px 16px;border-bottom:1px solid var(--line);font-size:13px}th{background:var(--ink);color:#fff;text-transform:uppercase;letter-spacing:.08em;font-size:11px}td:first-child{font-weight:800}.compare button{border:0;background:transparent;color:var(--orange);font-weight:800}.finder{background:var(--paper);padding:70px 0}.finder-grid{display:grid;grid-template-columns:.9fr 1.1fr;align-items:start;gap:65px}.finder .big{font-size:clamp(45px,6.3vw,83px)}.finder p{color:var(--muted);max-width:42ch;margin-top:16px}.categories{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);background:white}.category{display:grid;grid-template-columns:36px 1fr auto;align-items:center;gap:10px;padding:22px;border:0;background:white;text-align:left;border-bottom:1px solid var(--line);font-weight:800}.category:nth-child(odd){border-right:1px solid var(--line)}.category:nth-last-child(-n+2){border-bottom:0}.category:hover{background:#fff1ed}.category i{font-style:normal;font-size:11px;color:var(--orange);letter-spacing:.09em}.category span{font-size:18px}.category b{color:var(--orange)}.trade{display:grid;grid-template-columns:1fr 1fr;background:#13191f;color:white;min-height:500px}.trade-photo{position:relative;min-height:440px}.trade-photo img{height:100%;position:absolute;inset:0}.trade-photo small{position:absolute;bottom:12px;left:12px;background:#10151ad9;padding:7px 10px;font-size:10px}.trade-copy{padding:60px clamp(25px,6vw,100px);display:flex;justify-content:center;align-items:flex-start;flex-direction:column}.trade-copy h2{font-size:clamp(45px,7vw,94px);margin:16px 0;font-weight:900}.trade-copy p{color:#d5dce2;max-width:44ch;margin:0 0 25px}.trade-copy .eyebrow{color:#ff927b}.trade-copy ol{padding-left:18px;color:#d5dce2;font-size:14px;margin:0 0 28px}.brief{background:#fff}.brief-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:65px;align-items:start}.brief .big{font-size:clamp(48px,6.5vw,94px)}.brief p{color:var(--muted);max-width:42ch}.flow{margin-top:28px;display:grid;gap:0}.flow div{padding:14px 0;border-top:1px solid var(--line);font-weight:800;font-size:14px}.flow span{color:var(--orange);margin-right:12px}.form{background:var(--paper);padding:28px;display:grid;gap:15px;border-top:4px solid var(--red)}.form h3{font-size:28px}.field{display:grid;gap:5px;min-width:0}.field label{font-size:12px;font-weight:800}.field input,.field select,.field textarea{padding:13px;border:1px solid #c8cfd5;background:white;color:var(--ink);width:100%;min-width:0;border-radius:0}.field textarea{resize:vertical}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.swap-fields{padding:15px;background:#fff;border:1px solid var(--line);display:grid;gap:13px}.result{background:#fff;padding:16px;border:1px solid var(--line);display:grid;gap:10px}.result textarea{width:100%;min-height:190px;padding:12px;border:1px solid var(--line);font-size:14px}.result-actions{display:flex;gap:8px;flex-wrap:wrap}.result small{color:var(--muted)}.faq{background:var(--paper)}.faq-grid{display:grid;grid-template-columns:.75fr 1.25fr;gap:65px}.faq h2{font-size:clamp(44px,5vw,78px)}details{padding:19px 0;border-bottom:1px solid var(--line)}details:first-child{border-top:1px solid var(--line)}summary{font-size:16px;font-weight:800;cursor:pointer}details p{color:var(--muted);font-size:14px;margin-top:12px}.visit{padding:60px 0;background:#1a2129;color:white}.visit-layout{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}.visit h2{font-size:clamp(44px,6vw,85px);margin:12px 0 18px}.visit p{color:#d8dce0;margin:10px 0}.visit-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.visit iframe{width:100%;height:310px;border:0;background:#dbe2e9}.footer{padding:30px 0;background:#10151a;color:#c4c9ce;font-size:11px}.footer .brand{color:white}.footer p{margin:13px 0;max-width:115ch}.footer a:not(.brand){text-decoration:underline}.bottom-bar{display:none}@keyframes entry{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}@keyframes pan{from{transform:scale(1)}to{transform:scale(1.055)}}@media(max-width:1000px){.wrap{width:calc(100% - 48px)}.links{gap:14px}.brief-grid,.finder-grid,.faq-grid{gap:30px}.hero h1{font-size:clamp(70px,12vw,140px)}.vehicle-top{flex-wrap:wrap}.category{padding:18px;grid-template-columns:22px 1fr auto}}@media(max-width:650px){.wrap{width:calc(100% - 32px)}.notice{font-size:9px;letter-spacing:.045em}.nav{top:29px}.nav-inner{padding:17px 0;gap:8px}.brand img{width:42px;height:32px}.brand b{font-size:19px}.brand small{font-size:8px;letter-spacing:.25em}.nav .links{display:none}.nav .btn{font-size:11px;padding:10px 12px;min-height:38px}.hero{min-height:620px;height:calc(100svh - 29px);max-height:900px}.hero:after{background:linear-gradient(0deg,#10151af0,#10151a88 75%,#10151a77)}.hero-content{padding:95px 0 75px;align-self:end}.hero h1{font-size:clamp(63px,17vw,107px);margin:22px 0;line-height:.86}.hero p{font-size:15px}.hero-actions{margin-top:20px}.hero-actions .btn{padding:13px 15px}.hero-foot .wrap{font-size:8px;letter-spacing:.06em;padding:10px 0}.strip .wrap{font-size:9px;letter-spacing:.05em;gap:8px;padding:14px 0}.strip span+span{padding-left:7px}.section{padding:45px 0}.head{display:block;margin-bottom:22px}.head h2,.big{font-size:clamp(43px,11vw,66px)}.head p{font-size:14px;margin-top:12px}.tools{gap:10px}.tools label{min-width:100%}.view-controls{width:100%}.view-controls button{flex:1}.catalogue{grid-template-columns:1fr;gap:18px}.vehicle-content{padding:18px}.vehicle h3{font-size:37px}.specs{gap:8px}.list-mode .vehicle{grid-template-columns:120px 1fr}.list-mode .vehicle-content{padding:12px}.list-mode .vehicle h3{font-size:25px}.list-mode .vehicle-photo img{object-fit:contain;object-position:center 25%}.list-mode .photo-label{font-size:8px;padding:6px}.list-mode .vehicle p{font-size:12px}.list-mode .specs{grid-template-columns:1fr;margin:12px 0}.list-mode .vehicle-actions{display:grid}.list-mode .btn{font-size:11px;padding:10px}.finder{padding:40px 0}.finder-grid,.brief-grid,.faq-grid,.visit-layout{grid-template-columns:1fr;gap:25px}.categories{grid-template-columns:1fr}.category:nth-child(odd){border-right:0}.category:nth-last-child(2){border-bottom:1px solid var(--line)}.trade{grid-template-columns:1fr;min-height:0}.trade-photo{min-height:310px}.trade-copy{padding:35px 16px 42px}.trade-copy h2{font-size:clamp(44px,12vw,70px)}.form{padding:19px}.pair{grid-template-columns:1fr}.faq h2{font-size:46px}.visit{padding:40px 0}.visit iframe{height:250px}.footer{padding-bottom:90px}.bottom-bar{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:#fff;padding:8px 12px;position:fixed;bottom:0;left:0;right:0;z-index:5;box-shadow:0 -4px 20px #10151a22}.bottom-bar .btn{font-size:11px;min-height:43px;padding:9px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero-media,.hero h1,.hero p,.hero-actions{animation:none}}
+</style></head><body><div class="notice">INDEPENDENT MANEX DESIGN PREVIEW · NOT THE OFFICIAL DEALERSHIP WEBSITE</div>
+<nav class="nav"><div class="wrap nav-inner"><a href="#home" class="brand" aria-label="Premier Cars Online home"><img src="assets/premier-mark.svg" alt=""><span><b>PREMIER CARS</b><small>ONLINE</small></span></a><div class="links"><a href="#showroom">Showroom</a><a href="#find">Find a car</a><a href="#swop">Vehicle swops</a><a href="#visit">Visit us</a></div><a href="#enquire" class="btn outline">Request a vehicle ↗</a></div></nav>
+<main id="home"><header class="hero"><img class="hero-media" src="assets/hero.webp" alt="" fetchpriority="high"><div class="wrap hero-content"><div class="eyebrow"><span class="dash"></span> GRANITESIDE · HARARE</div><h1>YOUR NEXT <span>MOVE.</span></h1><p>Explore local and ex-Japanese cars, discuss a negotiable deal, or enquire about exchanging your current vehicle.</p><div class="hero-actions"><a class="btn red" href="#showroom">Explore the showroom ↗</a><a class="btn outline" href="#swop">Discuss a swop</a></div></div><div class="hero-foot"><div class="wrap"><span>PREMIER CARS ONLINE / HARARE</span><span>GENERAL AUTOMOTIVE VISUAL · NOT DEALER STOCK</span></div></div></header>
+<div class="strip"><div class="wrap"><span>01 / LOCAL VEHICLES</span><span>02 / EX-JAPAN CARS</span><span>03 / SWOP DEALS</span></div></div>
+<section class="section" id="showroom"><div class="wrap"><div class="head"><div><div class="eyebrow overline">01 / VEHICLE SHOWROOM</div><h2>Find your fit.</h2></div><p>Explore genuine reference photos of the actual vehicle models. These cars illustrate the catalogue; availability, year, mileage and asking price must be confirmed directly with Premier.</p></div><div class="tools"><label for="search">Search model<input id="search" type="search" placeholder="Honda or Toyota"></label><label for="fuel">Fuel type<select id="fuel"><option value="">All fuel types</option><option>Petrol</option><option>Hybrid</option></select></label><div class="view-controls"><button id="grid-view" aria-pressed="true" type="button">Grid</button><button id="list-view" aria-pressed="false" type="button">List</button></div></div><p id="count" class="count" aria-live="polite">2 reference vehicles</p><div id="catalogue" class="catalogue">
+<article class="vehicle" data-model="Honda Fit GK3" data-fuel="Petrol"><figure class="vehicle-photo"><img src="assets/model-fit.webp" alt="Actual Honda Fit 13G F Package GK3" loading="lazy"><figcaption class="photo-label">GENUINE MODEL PHOTO · NOT CONFIRMED STOCK</figcaption></figure><div class="vehicle-content"><div class="vehicle-top"><div><div class="type">Hatchback / Petrol</div><h3>Honda Fit</h3></div><div class="price">Request quote</div></div><p>Compact daily-driver reference. Ask about the available year, condition and trim.</p><dl class="specs"><div><dt>Reference model</dt><dd>GK3 · 13G F</dd></div><div><dt>Body</dt><dd>Hatchback</dd></div><div><dt>Fuel</dt><dd>Petrol</dd></div><div><dt>Stock / mileage</dt><dd>Confirm with dealer</dd></div></dl><div class="vehicle-actions"><button class="btn red choose" data-model="Honda Fit GK3" type="button">Enquire about Fit ↗</button><button class="btn outline zoom" data-src="assets/model-fit.webp" data-alt="Honda Fit GK3 model photo" type="button">View photo</button></div></div></article>
+<article class="vehicle" data-model="Toyota Aqua NHP10" data-fuel="Hybrid"><figure class="vehicle-photo"><img src="assets/model-aqua.webp" alt="Actual Toyota Aqua S NHP10" loading="lazy"><figcaption class="photo-label">GENUINE MODEL PHOTO · NOT CONFIRMED STOCK</figcaption></figure><div class="vehicle-content"><div class="vehicle-top"><div><div class="type">Hatchback / Hybrid</div><h3>Toyota Aqua</h3></div><div class="price">Request quote</div></div><p>Hybrid hatchback reference. Ask about the actual vehicle, battery condition and trim.</p><dl class="specs"><div><dt>Reference model</dt><dd>NHP10 · S</dd></div><div><dt>Body</dt><dd>Hatchback</dd></div><div><dt>Fuel</dt><dd>Petrol hybrid</dd></div><div><dt>Stock / mileage</dt><dd>Confirm with dealer</dd></div></dl><div class="vehicle-actions"><button class="btn red choose" data-model="Toyota Aqua NHP10" type="button">Enquire about Aqua ↗</button><button class="btn outline zoom" data-src="assets/model-aqua.webp" data-alt="Toyota Aqua NHP10 model photo" type="button">View photo</button></div></div></article>
+</div><div class="compare"><h3>Quick comparison</h3><div class="table-wrap"><table><thead><tr><th>Model</th><th>Fuel</th><th>Price</th><th>Availability</th><th></th></tr></thead><tbody><tr><td>Honda Fit GK3</td><td>Petrol</td><td>Request quote</td><td>Confirm</td><td><button class="choose" data-model="Honda Fit GK3" type="button">Enquire ↗</button></td></tr><tr><td>Toyota Aqua NHP10</td><td>Hybrid</td><td>Request quote</td><td>Confirm</td><td><button class="choose" data-model="Toyota Aqua NHP10" type="button">Enquire ↗</button></td></tr></tbody></table></div></div></div></section>
+<section id="find" class="finder"><div class="wrap finder-grid"><div><div class="eyebrow overline">02 / YOUR SEARCH</div><h2 class="big">Not found your car?</h2><p>Tell Premier what type of vehicle you're looking for. These are enquiry categories, not a claim that particular models are in stock.</p></div><div class="categories"><button class="category choose" data-model="Hatchback" type="button"><i>01</i><span>Hatchbacks</span><b>↗</b></button><button class="category choose" data-model="Saloon" type="button"><i>02</i><span>Saloons</span><b>↗</b></button><button class="category choose" data-model="SUV" type="button"><i>03</i><span>SUVs</span><b>↗</b></button><button class="category choose" data-model="MPV" type="button"><i>04</i><span>Family MPVs</span><b>↗</b></button><button class="category choose" data-model="Pickup" type="button"><i>05</i><span>Pickups</span><b>↗</b></button><button class="category choose" data-model="Ex-Japan request" type="button"><i>06</i><span>Ex-Japan enquiries</span><b>↗</b></button></div></div></section>
+<section class="trade" id="swop"><figure class="trade-photo"><img src="assets/trade.webp" alt="General automotive photograph" loading="lazy"><small>AUTOMOTIVE REFERENCE PHOTO</small></figure><div class="trade-copy"><div class="eyebrow">03 / VEHICLE SWOPS</div><h2>Trade up.<br>Move on.</h2><p>Premier's public profile states that swop deals are accepted. Start by sharing the vehicle you own and the one you want.</p><ol><li>Describe your current vehicle and mileage.</li><li>Tell the dealership what you want next.</li><li>Discuss valuation and any cash difference directly.</li></ol><button class="btn red choose" type="button" data-model="Vehicle swop">Prepare a swop enquiry ↗</button></div></section>
+<section id="enquire" class="section brief"><div class="wrap brief-grid"><div><div class="eyebrow overline">04 / GET IN TOUCH</div><h2 class="big">Let's talk cars.</h2><p>Build a clear enquiry in seconds. Share your preferred vehicle, budget and deal type with the dealership when you're ready.</p><div class="flow"><div><span>01</span>Choose your model or vehicle type</div><div><span>02</span>Set your budget and preferences</div><div><span>03</span>Review and open WhatsApp</div></div></div><form class="form" id="quote"><h3>Your vehicle request</h3><div class="field"><label for="model">Preferred vehicle</label><select id="model"><option>Honda Fit GK3</option><option>Toyota Aqua NHP10</option><option>Hatchback</option><option>Saloon</option><option>SUV</option><option>MPV</option><option>Pickup</option><option>Ex-Japan request</option><option>Vehicle swop</option><option>Other vehicle</option></select></div><div class="pair"><div class="field"><label for="deal">Deal type</label><select id="deal"><option>Purchase</option><option>Swop / trade-in</option><option>Ask about ex-Japan cars</option></select></div><div class="field"><label for="budget">Target budget (USD, optional)</label><input id="budget" type="number" min="1" max="1000000" placeholder="e.g. 8000"></div></div><div id="swap-fields" class="swap-fields" hidden><div class="field"><label for="current">Current car (make, model, year)</label><input id="current" maxlength="150" placeholder="e.g. 2013 Toyota Vitz"></div><div class="field"><label for="mileage">Current mileage / condition</label><input id="mileage" maxlength="150" placeholder="e.g. 125,000 km, running"></div></div><div class="field"><label for="requirements">Preferences / questions</label><textarea id="requirements" rows="4" maxlength="1000" placeholder="Preferred year, automatic or manual, colour, viewing arrangements…"></textarea></div><button class="btn red" type="submit">Prepare WhatsApp enquiry ↗</button><div class="result" id="result" hidden><label for="message"><b>Review your message</b></label><textarea id="message"></textarea><div class="result-actions"><a class="btn red" id="whatsapp" target="_blank" rel="noopener noreferrer">Open WhatsApp ↗</a><button class="btn outline" id="copy" type="button">Copy message</button></div><small id="status" role="status">Nothing is sent automatically. Check the recipient and message before sending.</small></div></form></div></section>
+<section class="section faq"><div class="wrap faq-grid"><div><div class="eyebrow overline">05 / BEFORE YOU BUY</div><h2>Good questions.</h2></div><div><details><summary>Are the cars shown currently available?</summary><p>The images show genuine models, not verified Premier Cars inventory. Confirm actual stock, year, mileage, condition and price before making a decision.</p></details><details><summary>Are prices negotiable?</summary><p>The dealership's public listing describes prices as negotiable. Confirm the final amount directly.</p></details><details><summary>Can I exchange my existing vehicle?</summary><p>Swop deals are advertised. Any valuation or cash difference must be agreed with the dealer.</p></details><details><summary>Can I enquire about an ex-Japan car?</summary><p>The public profile lists ex-Japanese and local cars. Ask the dealer what is available or what they can supply.</p></details></div></div></section>
+<section id="visit" class="visit"><div class="wrap visit-layout"><div><div class="eyebrow">06 / GRANITESIDE, HARARE</div><h2>See you in person.</h2><p>1 Seke Road, Graniteside, Harare, Zimbabwe</p><p>Published mobile: <a href="tel:+263774777951">0774 777 951</a></p><p>Published hours: Monday–Friday 08:00–18:00; Sunday 10:00–16:00. Confirm before travelling.</p><div class="visit-actions"><a class="btn white" href="tel:+263774777951">Call dealership</a><a class="btn outline" href="https://www.google.com/maps/search/?api=1&amp;query=1+Seke+Road+Graniteside+Harare+Zimbabwe" target="_blank" rel="noopener">Get directions ↗</a></div></div><iframe title="Map of published dealership address" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=1%20Seke%20Road%20Graniteside%20Harare%20Zimbabwe&amp;output=embed"></iframe></div></section>
+</main><footer class="footer"><div class="wrap"><a class="brand" href="#home"><img src="assets/premier-mark.svg" alt=""><span><b>PREMIER CARS</b><small>ONLINE</small></span></a><p>Independent MANEX concept. Proposed logo and website design, not commissioned or endorsed by Premier Cars Online. No confirmed vehicle stock or prices. Contact details are public listings, not independently confirmed as reachable. No payment or automated sending.</p><p>Business information: <a href="https://www.autoyas.com/ZW/Harare/1482953855333074/Premier-Cars-Online">AutoYas listing</a> · <a href="https://www.findglocal.com/ZW/Harare/1482953855333074/Premier-Cars-Online">FindGlocal listing</a>. Model images: Tokumeigakarinoaoshima, <a href="https://commons.wikimedia.org/wiki/File:Honda_FIT_13G_F_Package_(GK3)_front.JPG">Honda Fit</a> · <a href="https://commons.wikimedia.org/wiki/File:Toyota_AQUA_S_(NHP10)_front.JPG">Toyota Aqua</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>, resized to WebP. General automotive photographs: <a href="https://www.pexels.com/photo/3802510/">hero</a> · <a href="https://www.pexels.com/photo/4489702/">swop section</a> · <a href="https://www.pexels.com/license/">Pexels licence</a>. </p></div></footer>
+<div class="bottom-bar"><a class="btn outline" href="#showroom">Browse cars</a><a class="btn red" href="#enquire">Enquire ↗</a></div>
+<dialog id="viewer" style="border:0;padding:0;max-width:min(94vw,1050px);width:100%;background:#fff"><div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px"><b>Model reference photograph</b><button type="button" id="close-view" class="btn outline">Close ×</button></div><img id="view-photo" alt="" style="max-height:75vh;object-fit:contain"></dialog>
 <script>
-    const q = id => document.getElementById(id);
-
-    document.querySelectorAll('.pick').forEach(btn => {
-      btn.addEventListener('click', () => {
-        q('product').value = btn.dataset.item;
-        q('enquiry').scrollIntoView({behavior:'smooth'});
-      });
-    });
-
-    q('quote').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const product = q('product').value;
-      const budget = q('budget').value;
-      const name = q('name').value.trim();
-      const phone = q('phone').value.trim();
-      const needs = q('needs').value.trim();
-      const lines = [
-        'Hello Premier Cars Online,',
-        'I would like to enquire about a vehicle.',
-        '',
-        'Vehicle interest: ' + product,
-        'Budget: ' + budget,
-        name ? 'Name: ' + name : '',
-        phone ? 'Phone number: ' + phone : '',
-        needs ? 'Details: ' + needs : ''
-      ].filter(Boolean);
-      const message = lines.join('\n');
-      q('message').value = message;
-      q('result').hidden = false;
-      q('status').textContent = 'Message prepared. Copy it, review the published contact and send it yourself.';
-    });
-
-    q('copy').addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(q('message').value);
-        q('status').textContent = 'Message copied.';
-      } catch (e) {
-        q('message').select();
-        q('status').textContent = 'Please copy the message manually.';
-      }
-    });
-  
-function filterStock(){let term=q('search').value.toLowerCase().trim(),type=q('body-filter').value,n=0;document.querySelectorAll('#stock-grid .card').forEach(c=>{let show=c.dataset.model.toLowerCase().includes(term)&&(!type||c.dataset.kind===type);c.hidden=!show;if(show)n++});q('stock-count').textContent=n+' vehicle example'+(n===1?'':'s')}
-q('search').addEventListener('input',filterStock);q('body-filter').addEventListener('change',filterStock);function view(list){q('stock-grid').classList.toggle('list-mode',list);q('grid-view').setAttribute('aria-pressed',String(!list));q('list-view').setAttribute('aria-pressed',String(list))}q('grid-view').addEventListener('click',()=>view(false));q('list-view').addEventListener('click',()=>view(true));filterStock();
-
-</script>
-</body>
-</html>
+(()=>{'use strict';const q=id=>document.getElementById(id);
+const filter=()=>{let n=0;const term=q('search').value.toLowerCase().trim(),fuel=q('fuel').value;document.querySelectorAll('#catalogue .vehicle').forEach(c=>{let show=c.dataset.model.toLowerCase().includes(term)&&(!fuel||c.dataset.fuel===fuel);c.hidden=!show;if(show)n++});q('count').textContent=n+' reference vehicle'+(n===1?'':'s')};q('search').addEventListener('input',filter);q('fuel').addEventListener('change',filter);
+function view(list){q('catalogue').classList.toggle('list-mode',list);q('grid-view').setAttribute('aria-pressed',String(!list));q('list-view').setAttribute('aria-pressed',String(list))}q('grid-view').addEventListener('click',()=>view(false));q('list-view').addEventListener('click',()=>view(true));
+const toggleSwap=()=>{q('swap-fields').hidden=q('deal').value!=='Swop / trade-in'};q('deal').addEventListener('change',toggleSwap);q('model').addEventListener('change',()=>{if(q('model').value==='Vehicle swop')q('deal').value='Swop / trade-in';toggleSwap()});
+document.querySelectorAll('.choose').forEach(b=>b.addEventListener('click',()=>{q('model').value=b.dataset.model;q('deal').value=b.dataset.model==='Vehicle swop'?'Swop / trade-in':b.dataset.model==='Ex-Japan request'?'Ask about ex-Japan cars':'Purchase';toggleSwap();q('result').hidden=true;q('enquire').scrollIntoView({behavior:'smooth'});q('model').focus({preventScroll:true})}));
+const updateLink=()=>q('whatsapp').href='https://wa.me/263774777951?text='+encodeURIComponent(q('message').value);
+q('quote').addEventListener('input',e=>{if(e.target===q('message'))updateLink();else q('result').hidden=true});
+q('quote').addEventListener('submit',e=>{e.preventDefault();const swap=q('deal').value==='Swop / trade-in';q('message').value=['Hello Premier Cars Online, I would like to enquire about a vehicle.','Interested in: '+q('model').value,'Deal type: '+q('deal').value,q('budget').value?'Target budget: US$'+q('budget').value:'',swap&&q('current').value?'Current vehicle: '+q('current').value:'',swap&&q('mileage').value?'Mileage / condition: '+q('mileage').value:'',q('requirements').value?'Preferences: '+q('requirements').value:'','Please confirm current stock, actual photographs, mileage and price.'].filter(Boolean).join('\n');updateLink();q('result').hidden=false;q('status').textContent='Review the message before opening WhatsApp. Nothing is sent automatically.';q('message').focus()});
+q('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(q('message').value);q('status').textContent='Message copied.'}catch(e){q('message').select();q('status').textContent='Please select and copy manually.'}});
+document.querySelectorAll('.zoom').forEach(b=>b.addEventListener('click',()=>{q('view-photo').src=b.dataset.src;q('view-photo').alt=b.dataset.alt;q('viewer').showModal()}));q('close-view').addEventListener('click',()=>q('viewer').close());
+const video=document.querySelector('video.hero-media');if(video&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)video.pause();filter();toggleSwap()})();
+</script></body></html>
