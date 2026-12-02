@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+<meta name="robots" content="noindex,nofollow,noarchive" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Premier Cars Online | Premium Car Showroom</title>
+  <meta name="description" content="Independent website concept for Premier Cars Online, Graniteside, Harare." />
+  <style>
+    :root{
+      --bg:#0f1720;
+      --bg2:#121d29;
+      --card:#ffffff;
+      --muted:#64748b;
+      --line:#e5e7eb;
+      --ink:#0f172a;
+      --accent:#d14b2a;
+      --accent2:#1d4ed8;
+      --soft:#f6f8fb;
+      --gold:#e5b55f;
+      --ok:#0f766e;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font:16px/1.6 Inter, Arial, Helvetica, sans-serif;color:var(--ink);background:#fff}
+    a{text-decoration:none;color:inherit}
+    img{max-width:100%;display:block}
+    button,input,select,textarea{font:inherit}
+    .notice{background:#fff2cc;color:#684f00;padding:10px 16px;text-align:center;font-size:12px;font-weight:700;letter-spacing:.03em}
+    .nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:14px 20px;background:rgba(15,23,32,.92);backdrop-filter:blur(8px);color:#fff;border-bottom:1px solid rgba(255,255,255,.09)}
+    .logo{font-weight:900;letter-spacing:-.04em;font-size:24px}
+    .logo small{display:block;font-size:10px;letter-spacing:.18em;color:#cbd5e1;font-weight:700}
+    .navlinks{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:#dbe4ee}
+    .navcta{display:flex;gap:10px;align-items:center}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border-radius:999px;border:1px solid transparent;font-weight:800;letter-spacing:.01em;cursor:pointer}
+    .btn.primary{background:var(--accent);color:#fff}
+    .btn.secondary{background:transparent;color:#fff;border-color:rgba(255,255,255,.25)}
+    .btn.dark{background:var(--bg);color:#fff}
+    .btn.light{background:#fff;color:var(--ink);border-color:var(--line)}
+    .btn.ghost{background:transparent;border-color:var(--line);color:var(--ink)}
+    .hero{position:relative;min-height:88svh;display:grid;place-items:center;overflow:hidden;background:var(--bg)}
+    .hero::before{content:"";position:absolute;inset:0;background:url('https://images.pexels.com/photos/170811/pexels-photo-170811.jpeg?auto=compress&cs=tinysrgb&w=1800') center/cover no-repeat;filter:brightness(.55) saturate(1.05)}
+    .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,16,22,.18),rgba(10,16,22,.65) 58%,rgba(10,16,22,.9))}
+    .hero-inner{position:relative;z-index:1;width:min(1180px,92vw);padding:72px 0 84px;color:#fff}
+    .eyebrow{display:inline-flex;align-items:center;gap:10px;padding:9px 14px;border:1px solid rgba(255,255,255,.22);border-radius:999px;background:rgba(255,255,255,.08);font-size:11px;letter-spacing:.16em;font-weight:800;text-transform:uppercase}
+    .dot{width:8px;height:8px;border-radius:50%;background:var(--gold)}
+    h1{font-size:clamp(44px,8vw,92px);line-height:.95;letter-spacing:-.06em;margin:20px 0 18px;max-width:10ch}
+    .hero p{max-width:56ch;color:#e7edf5;font-size:clamp(16px,2vw,20px);margin:0 0 26px}
+    .hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:28px}
+    .hero-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}
+    .stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);padding:18px;border-radius:20px;backdrop-filter:blur(6px)}
+    .stat b{display:block;font-size:26px;line-height:1;margin-bottom:8px}
+    .stat span{font-size:13px;color:#dde7f2}
+    .section{padding:72px 0}
+    .wrap{width:min(1180px,92vw);margin:0 auto}
+    .section-head{display:flex;justify-content:space-between;gap:28px;align-items:end;margin-bottom:26px}
+    .section-head h2{font-size:clamp(30px,4vw,52px);line-height:.98;letter-spacing:-.05em;margin:8px 0}
+    .section-head p{max-width:56ch;margin:0;color:var(--muted)}
+    .micro{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:800}
+    .band{background:var(--soft)}
+    .grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+    .grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+    .card{background:#fff;border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:0 12px 28px rgba(15,23,42,.06)}
+    .card img{aspect-ratio:4/3;object-fit:cover}
+    .card-body{padding:18px}
+    .pill{display:inline-flex;align-items:center;gap:8px;background:#eef2f7;border-radius:999px;padding:7px 10px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#425466}
+    .card h3{margin:12px 0 8px;font-size:22px;line-height:1.08;letter-spacing:-.04em}
+    .card p{margin:0 0 14px;color:var(--muted)}
+    .price{display:flex;align-items:end;justify-content:space-between;gap:14px;margin:10px 0 16px}
+    .price strong{font-size:28px;line-height:1;letter-spacing:-.04em}
+    .price small{display:block;color:var(--muted);font-size:12px}
+    .list{display:grid;gap:10px;padding:0;margin:0;list-style:none}
+    .list li{display:flex;gap:10px;align-items:flex-start;color:var(--muted)}
+    .list li::before{content:"✓";color:var(--ok);font-weight:900}
+    .feature{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;align-items:stretch}
+    .feature .panel{background:#fff;border:1px solid var(--line);border-radius:26px;padding:28px;box-shadow:0 12px 28px rgba(15,23,42,.06)}
+    .feature img{width:100%;height:100%;object-fit:cover;border-radius:26px;min-height:420px}
+    .split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+    .mini{padding:22px;border-radius:22px;background:#fff;border:1px solid var(--line);box-shadow:0 12px 28px rgba(15,23,42,.05)}
+    .mini h3{margin:10px 0 8px;font-size:24px;letter-spacing:-.04em}
+    .mini p{margin:0;color:var(--muted)}
+    .quote{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+    .quote-lead{background:linear-gradient(180deg,#13233a,#172d46);color:#fff;padding:30px;border-radius:28px}
+    .quote-lead h3{font-size:36px;line-height:1;letter-spacing:-.05em;margin:10px 0 12px}
+    .quote-lead p{color:#d7e3f1}
+    .quote-lead ul{margin:18px 0 0;padding-left:18px;color:#eaf1f8}
+    form{background:#fff;border:1px solid var(--line);border-radius:28px;padding:26px;box-shadow:0 12px 28px rgba(15,23,42,.06)}
+    .field,.pair{display:grid;gap:8px;margin-bottom:14px}
+    .pair{grid-template-columns:1fr 1fr;gap:14px}
+    label{font-size:13px;font-weight:800;color:#334155}
+    input,select,textarea{width:100%;padding:14px 15px;border:1px solid #cfd8e3;border-radius:16px;background:#fff;color:var(--ink)}
+    textarea{min-height:140px;resize:vertical}
+    .result{margin-top:14px;border:1px solid var(--line);border-radius:18px;padding:16px;background:var(--soft)}
+    .result textarea{min-height:180px;background:#fff}
+    .actions-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+    .contact{display:grid;grid-template-columns:1.05fr .95fr;gap:18px}
+    .contact-card,.map-card{background:#fff;border:1px solid var(--line);border-radius:28px;padding:26px;box-shadow:0 12px 28px rgba(15,23,42,.06)}
+    .contact-card h3,.map-card h3{font-size:30px;line-height:1;letter-spacing:-.04em;margin:8px 0 12px}
+    .contact-info{display:grid;gap:14px;margin:18px 0}
+    .contact-item{padding:16px;border:1px solid var(--line);border-radius:18px;background:var(--soft)}
+    .contact-item b{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#475569;margin-bottom:5px}
+    .map-card iframe{width:100%;height:320px;border:0;border-radius:18px}
+    footer{padding:28px 0 42px;background:#0f1720;color:#cfd8e3}
+    footer a{color:#fff}
+    .footer-grid{display:grid;gap:10px}
+    .source{font-size:13px;color:#cbd5e1}
+    @media (max-width: 980px){
+      .hero-stats,.grid-4,.grid-3,.quote,.contact,.feature,.split{grid-template-columns:1fr 1fr}
+    }
+    @media (max-width: 760px){
+      .nav{padding:12px 14px;align-items:flex-start;flex-direction:column}
+      .navlinks{gap:12px}
+      .navcta{width:100%}
+      .navcta .btn{flex:1}
+      .hero-stats,.grid-4,.grid-3,.quote,.contact,.feature,.split,.pair{grid-template-columns:1fr}
+      .hero-inner{padding:52px 0 64px}
+      .section{padding:58px 0}
+      .section-head{align-items:start;flex-direction:column}
+      .feature img{min-height:280px}
+      .map-card iframe{height:260px}
+    }
+  </style>
+</head>
+<body>
+  <div class="notice">INDEPENDENT MANEX WEBSITE CONCEPT · NOT AN OFFICIAL PREMIER CARS ONLINE WEBSITE</div>
+
+  <nav class="nav">
+    <a class="logo" href="#home">Premier Cars<small>ONLINE · GRANITESIDE</small></a>
+    <div class="navlinks">
+      <a href="#collection">Vehicles</a>
+      <a href="#services">Services</a>
+      <a href="#enquiry">Enquiry</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="navcta">
+      <a class="btn secondary" href="#contact">Call dealership</a>
+      <a class="btn primary" href="#enquiry">Request a car ↗</a>
+    </div>
+  </nav>
+
+  <header class="hero" id="home">
+    <div class="hero-inner">
+      <div class="eyebrow"><span class="dot"></span> 1 Seke Road · Graniteside · Harare</div>
+      <h1>Find your next car with confidence.</h1>
+      <p>
+        Explore local and ex-Japanese vehicles, ask about swop deals, and send direct enquiries to Premier Cars Online.
+        This concept is built to help customers browse faster and contact the dealership more easily.
+      </p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#collection">Browse vehicles</a>
+        <a class="btn secondary" href="#enquiry">Start enquiry</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><b>Local cars</b><span>Daily-driver options and negotiable deals.</span></div>
+        <div class="stat"><b>Ex-Japan</b><span>Imported vehicle enquiries and sourcing interest.</span></div>
+        <div class="stat"><b>Swops accepted</b><span>A section dedicated to customers wanting swap deals.</span></div>
+        <div class="stat"><b>Open hours</b><span>Mon–Fri 08:00–18:00 · Sun 10:00–16:00.</span></div>
+      </div>
+    </div>
+  </header>
+
+  <section class="section band">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="micro">Website angle</div>
+          <h2>What this website helps them do.</h2>
+        </div>
+        <p>
+          Instead of forcing buyers to call first, this concept lets them browse categories, understand swap options,
+          and send one structured enquiry with the exact car or type they want.
+        </p>
+      </div>
+      <div class="grid-4">
+        <div class="mini"><div class="pill">01</div><h3>Show stock clearly</h3><p>Customers can browse featured vehicle types before contacting the dealership.</p></div>
+        <div class="mini"><div class="pill">02</div><h3>Handle swop deals</h3><p>Visitors can ask about trade-ins and swaps without long back-and-forth chats.</p></div>
+        <div class="mini"><div class="pill">03</div><h3>Capture serious leads</h3><p>Name, phone number, budget and preferred vehicle all arrive in one enquiry.</p></div>
+        <div class="mini"><div class="pill">04</div><h3>Stay mobile-first</h3><p>The layout is made to work properly on phones, where most Zimbabwean buyers will browse.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="collection">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="micro">Featured collection</div>
+          <h2>Popular vehicle directions.</h2>
+        </div>
+        <p>
+          These are illustrative categories for the demo, not a verified live inventory list. The idea is to show how a proper
+          online showroom would look for Premier Cars Online.
+        </p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <img src="https://images.pexels.com/photos/120049/pexels-photo-120049.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Compact hatchback">
+          <div class="card-body">
+            <span class="pill">Everyday drivers</span>
+            <h3>Compact city cars</h3>
+            <p>Perfect for daily commuting, fuel economy and first-time buyers.</p>
+            <div class="price"><div><strong>Ask for options</strong><small>Pricing by availability</small></div></div>
+            <ul class="list">
+              <li>Ideal for small families and city driving</li>
+              <li>Good starting point for budget buyers</li>
+              <li>Use the enquiry form to ask for current stock</li>
+            </ul>
+            <div class="actions-row"><button class="btn dark pick" data-item="Compact city car">Enquire about this</button></div>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.pexels.com/photos/193021/pexels-photo-193021.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Sedan">
+          <div class="card-body">
+            <span class="pill">Comfort & style</span>
+            <h3>Saloons & executive cars</h3>
+            <p>For customers looking for comfort, road presence and premium daily driving.</p>
+            <div class="price"><div><strong>Ask for options</strong><small>Negotiable depending on unit</small></div></div>
+            <ul class="list">
+              <li>Clean presentation for executive and family buyers</li>
+              <li>Space for specs, mileage and photos per vehicle</li>
+              <li>Can include direct WhatsApp enquiry per car</li>
+            </ul>
+            <div class="actions-row"><button class="btn dark pick" data-item="Saloon / executive car">Enquire about this</button></div>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.pexels.com/photos/244206/pexels-photo-244206.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="SUV">
+          <div class="card-body">
+            <span class="pill">Bigger presence</span>
+            <h3>SUVs & family vehicles</h3>
+            <p>For families, travel and buyers who want more room and a stronger road presence.</p>
+            <div class="price"><div><strong>Ask for options</strong><small>Availability can vary</small></div></div>
+            <ul class="list">
+              <li>Perfect for larger households and mixed use</li>
+              <li>Can highlight import and local options</li>
+              <li>Strong category for serious enquiries</li>
+            </ul>
+            <div class="actions-row"><button class="btn dark pick" data-item="SUV / family vehicle">Enquire about this</button></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band" id="services">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="micro">Business strengths</div>
+          <h2>Built around how they already sell.</h2>
+        </div>
+        <p>
+          The public business listings say they supply both local and ex-Japanese cars, accept swop deals,
+          and keep prices negotiable. This site structure is designed around those exact selling points.
+        </p>
+      </div>
+      <div class="feature">
+        <img src="https://images.pexels.com/photos/3802510/pexels-photo-3802510.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="Luxury showroom vehicle">
+        <div class="panel">
+          <div class="pill">How the site works</div>
+          <h2 style="font-size:40px;line-height:1;letter-spacing:-.05em;margin:14px 0 12px">A clearer digital showroom.</h2>
+          <p style="color:var(--muted)">Instead of only relying on Facebook or calls, the website gives Premier Cars Online a proper home for vehicle browsing and customer enquiries.</p>
+          <div class="split" style="margin-top:18px">
+            <div class="mini"><div class="pill">Local stock</div><h3>Browse by category</h3><p>Compact cars, saloons, SUVs or customer-requested models.</p></div>
+            <div class="mini"><div class="pill">Imports</div><h3>Ex-Japan interest</h3><p>Visitors can ask about imported vehicles and preferred models.</p></div>
+            <div class="mini"><div class="pill">Swops</div><h3>Trade-ins</h3><p>Customers can explain what car they want to swap and what they need.</p></div>
+            <div class="mini"><div class="pill">Negotiable</div><h3>Fewer dead leads</h3><p>Budget and target type arrive up front before the dealership responds.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="enquiry">
+    <div class="wrap quote">
+      <div class="quote-lead">
+        <div class="micro" style="color:#f6c976">Enquiry flow</div>
+        <h3>Request the right vehicle faster.</h3>
+        <p>
+          This form is designed to help the dealership receive a more complete lead. The user selects a category,
+          budget direction and leaves their contact details and vehicle interest.
+        </p>
+        <ul>
+          <li>Choose the type of car</li>
+          <li>Add preferred budget or deal style</li>
+          <li>Mention local / import / swop interest</li>
+          <li>Copy the message and send it via WhatsApp</li>
+        </ul>
+      </div>
+      <form id="quote">
+        <h3 style="margin:0 0 18px;font-size:30px;letter-spacing:-.04em">Prepare enquiry</h3>
+        <div class="pair">
+          <div class="field">
+            <label for="product">Vehicle interest</label>
+            <select id="product">
+              <option>Compact city car</option>
+              <option>Saloon / executive car</option>
+              <option>SUV / family vehicle</option>
+              <option>Ex-Japan import</option>
+              <option>Swop / trade-in deal</option>
+              <option>Other vehicle request</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="budget">Budget direction</label>
+            <select id="budget">
+              <option>Entry-level / budget-friendly</option>
+              <option>Mid-range</option>
+              <option>Premium</option>
+              <option>Negotiable / discuss first</option>
+            </select>
+          </div>
+        </div>
+        <div class="pair">
+          <div class="field">
+            <label for="name">Your name</label>
+            <input id="name" placeholder="Enter your name" />
+          </div>
+          <div class="field">
+            <label for="phone">Your phone number</label>
+            <input id="phone" placeholder="Enter your phone number" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="needs">Tell us what you want</label>
+          <textarea id="needs" placeholder="Example: I’m looking for a clean SUV, preferably automatic. I’m also open to a swop deal."></textarea>
+        </div>
+        <button class="btn dark" type="submit">Generate enquiry message ↗</button>
+        <div class="result" id="result" hidden>
+          <label for="message">Prepared message</label>
+          <textarea id="message"></textarea>
+          <div class="actions-row">
+            <button class="btn light" type="button" id="copy">Copy message</button>
+            <a class="btn primary" id="wa" target="_blank" rel="noopener">Open WhatsApp</a>
+          </div>
+          <div id="status" style="margin-top:10px;color:var(--muted);font-size:13px"></div>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="section band" id="contact">
+    <div class="wrap contact">
+      <div class="contact-card">
+        <div class="micro">Contact & trust</div>
+        <h3>Premier Cars Online</h3>
+        <p style="color:var(--muted)">Car dealership in Graniteside, Harare. Public business listings describe them as suppliers of both local and ex-Japanese cars, with swop deals accepted and negotiable prices.</p>
+        <div class="contact-info">
+          <div class="contact-item"><b>Mobile number</b>0774 777 951</div>
+          <div class="contact-item"><b>Address</b>1 Seke Road, Graniteside, Harare</div>
+          <div class="contact-item"><b>Open hours</b>Mon–Fri 08:00–18:00 · Sun 10:00–16:00</div>
+          <div class="contact-item"><b>Current web presence</b>Public listings point to Facebook, not a standalone official website.</div>
+        </div>
+        <div class="actions-row">
+          <a class="btn dark" href="https://wa.me/263774777951" target="_blank" rel="noopener">WhatsApp dealership</a>
+          <a class="btn ghost" href="tel:+263774777951">Call number</a>
+        </div>
+      </div>
+      <div class="map-card">
+        <div class="micro">Location</div>
+        <h3>Visit the dealership</h3>
+        <p style="color:var(--muted)">A proper website can also embed maps and make it easier for first-time customers to find the business.</p>
+        <iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=1%20Seke%20Road%2C%20Graniteside%2C%20Harare&z=15&output=embed"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap footer-grid">
+      <div><strong>Independent MANEX concept.</strong> This is a demo website concept created for outreach purposes only.</div>
+      <div class="source">Business details used here come from public listings that identify Premier Cars Online at 1 Seke Road, Graniteside, Harare, with contact number 0774 777 951 and Facebook as the listed website source.</div>
+      <div class="source">Illustrative vehicle photography is used for presentation. Current stock, specifications and prices require confirmation with the business.</div>
+    </div>
+  <div class="wrap source"><a href="https://www.autoyas.com/ZW/Harare/1482953855333074/Premier-Cars-Online">Public business source</a> · <a href="https://www.pexels.com/license/">Reference photography licence</a></div></footer>
+
+  <script>
+    const q = (id) => document.getElementById(id);
+
+    document.querySelectorAll('.pick').forEach(btn => {
+      btn.addEventListener('click', () => {
+        q('product').value = btn.dataset.item;
+        q('enquiry').scrollIntoView({behavior:'smooth'});
+      });
+    });
+
+    q('quote').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const product = q('product').value;
+      const budget = q('budget').value;
+      const name = q('name').value.trim();
+      const phone = q('phone').value.trim();
+      const needs = q('needs').value.trim();
+
+      const lines = [
+        'Hello Premier Cars Online,',
+        'I would like to enquire about a vehicle.',
+        '',
+        'Vehicle interest: ' + product,
+        'Budget direction: ' + budget,
+        name ? 'Name: ' + name : '',
+        phone ? 'Phone number: ' + phone : '',
+        needs ? 'Details: ' + needs : ''
+      ].filter(Boolean);
+
+      const message = lines.join('\n');
+      q('message').value = message;
+      q('wa').href = 'https://wa.me/263774777951?text=' + encodeURIComponent(message);
+      q('result').hidden = false;
+      q('status').textContent = 'Message generated. You can copy it or open WhatsApp.';
+    });
+
+    q('copy').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(q('message').value);
+        q('status').textContent = 'Message copied.';
+      } catch (e) {
+        q('message').select();
+        q('status').textContent = 'Please select and copy the message manually.';
+      }
+    });
+  </script>
+</body>
+</html>
